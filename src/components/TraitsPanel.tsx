@@ -1,0 +1,378 @@
+import React, { useMemo, useState } from 'react';
+import { AlertTriangle, Check, Minus, Plus, Search, Trash2 } from 'lucide-react';
+import { CAMPAIGN_CONFIG } from '../config/campaignConfig';
+import type { SelectedTrait, TraitDefinition } from '../types/gurps';
+import { calculateTraitCost } from '../utils/gurpsMath';
+
+interface TraitsPanelProps {
+  mode: 'advantages' | 'disadvantages';
+  catalog: TraitDefinition[];
+  selected: SelectedTrait[];
+  totalDisadvantagesCost?: number;
+  quirksCost?: number;
+  onAdd: (trait: TraitDefinition) => void;
+  onRemove: (id: string) => void;
+  onUpdateLevel: (id: string, delta: number) => void;
+  onUpdateNote: (id: string, note: string) => void;
+}
+
+export const TraitsPanel: React.FC<TraitsPanelProps> = ({
+  mode,
+  catalog,
+  selected,
+  totalDisadvantagesCost = 0,
+  quirksCost = 0,
+  onAdd,
+  onRemove,
+  onUpdateLevel,
+  onUpdateNote,
+}) => {
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('Todas');
+  const [lockMessage, setLockMessage] = useState<string | null>(null);
+
+  const isDisadvantage = mode === 'disadvantages';
+  const selectedIds = useMemo(() => new Set(selected.map((s) => s.id)), [selected]);
+  const catalogMap = useMemo(() => new Map(catalog.map((c) => [c.id, c])), [catalog]);
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(catalog.map((c) => c.category)));
+    return ['Todas', ...unique];
+  }, [catalog]);
+
+  const filteredCatalog = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return catalog.filter((item) => {
+      const matchesCat = category === 'Todas' || item.category === category;
+      const matchesQuery =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+  }, [catalog, search, category]);
+
+  const totalSelectedCost = useMemo(() => {
+    return selected.reduce((sum, item) => {
+      return sum + calculateTraitCost(item, catalogMap.get(item.id));
+    }, 0);
+  }, [selected, catalogMap]);
+
+  const disadvantageProgressPct = isDisadvantage
+    ? Math.min(
+        100,
+        Math.round((Math.abs(totalDisadvantagesCost) / Math.abs(CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS)) * 100)
+      )
+    : 0;
+
+  const limitExceeded =
+    isDisadvantage && totalDisadvantagesCost < CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS;
+  const quirkExceeded = isDisadvantage && quirksCost < CAMPAIGN_CONFIG.MAX_QUIRK_POINTS;
+
+  const handleTryAdd = (trait: TraitDefinition) => {
+    if (isDisadvantage) {
+      const projectedTotal = totalDisadvantagesCost + trait.baseCost;
+      if (projectedTotal < CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS) {
+        setLockMessage(
+          `Trava ativa: "${trait.name}" (${trait.baseCost} pts) ultrapassaria o limite máximo de ${CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS} pts em desvantagens.`
+        );
+        return;
+      }
+      if (
+        trait.category === 'Peculiaridade' &&
+        quirksCost + trait.baseCost < CAMPAIGN_CONFIG.MAX_QUIRK_POINTS
+      ) {
+        setLockMessage(
+          `Trava ativa: Máximo de ${Math.abs(CAMPAIGN_CONFIG.MAX_QUIRK_POINTS)} peculiaridades (-1 pt cada) atingido.`
+        );
+        return;
+      }
+    }
+    setLockMessage(null);
+    onAdd(trait);
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* Disadvantage Limit Banner & Progress */}
+      {isDisadvantage && (
+        <div
+          className={`rounded-xl border p-4 ${
+            limitExceeded || quirkExceeded || lockMessage
+              ? 'border-rose-500/50 bg-rose-500/10'
+              : 'border-zinc-800 bg-zinc-900'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2">
+              <AlertTriangle
+                className={`h-4 w-4 ${
+                  limitExceeded || lockMessage ? 'text-rose-400' : 'text-amber-400'
+                }`}
+              />
+              <span className="text-sm font-semibold text-zinc-100">
+                Teto de Desvantagens da Campanha
+              </span>
+            </div>
+            <div className="flex items-center gap-3 font-mono text-xs">
+              <span className="text-zinc-400">
+                Peculiaridades:{' '}
+                <strong className={quirkExceeded ? 'text-rose-400' : 'text-amber-400'}>
+                  {quirksCost} / {CAMPAIGN_CONFIG.MAX_QUIRK_POINTS} pts
+                </strong>
+              </span>
+              <span className="text-zinc-400">
+                Total:{' '}
+                <strong className={limitExceeded ? 'text-rose-400' : 'text-amber-400'}>
+                  {totalDisadvantagesCost} / {CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS} pts
+                </strong>
+              </span>
+            </div>
+          </div>
+
+          <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-950 border border-zinc-800">
+            <div
+              className={`h-full transition-all duration-300 ${
+                limitExceeded
+                  ? 'bg-rose-500'
+                  : disadvantageProgressPct >= 90
+                    ? 'bg-amber-500'
+                    : 'bg-emerald-500'
+              }`}
+              style={{ width: `${disadvantageProgressPct}%` }}
+            />
+          </div>
+
+          {(limitExceeded || lockMessage) && (
+            <p className="mt-2 text-xs font-medium text-rose-300">
+              {lockMessage ||
+                `Limite de ${CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS} pontos ultrapassado! Remova alguma desvantagem para voltar às regras do cenário.`}
+            </p>
+          )}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Left: Catalog */}
+        <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 lg:col-span-7">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold text-zinc-100">
+              Catálogo de {isDisadvantage ? 'Desvantagens' : 'Vantagens'} (NT 8)
+            </h2>
+            <span className="font-mono text-xs text-zinc-400">
+              {filteredCatalog.length} opções
+            </span>
+          </div>
+
+          {/* Search & Category Filters */}
+          <div className="mb-3 flex flex-col gap-2 sm:flex-row">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={`Buscar ${isDisadvantage ? 'desvantagem' : 'vantagem'}...`}
+                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 pl-9 pr-3 py-2 text-sm text-zinc-100 placeholder-zinc-600 focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-200 focus:border-emerald-500 focus:outline-none"
+            >
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* List */}
+          <div className="max-h-[540px] space-y-2 overflow-y-auto pr-1">
+            {filteredCatalog.map((trait) => {
+              const isSelected = selectedIds.has(trait.id);
+              const wouldExceedLimit =
+                isDisadvantage &&
+                !isSelected &&
+                (totalDisadvantagesCost + trait.baseCost < CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS ||
+                  (trait.category === 'Peculiaridade' &&
+                    quirksCost + trait.baseCost < CAMPAIGN_CONFIG.MAX_QUIRK_POINTS));
+
+              return (
+                <div
+                  key={trait.id}
+                  className={`flex items-start justify-between gap-3 rounded-lg border p-3 transition ${
+                    isSelected
+                      ? 'border-emerald-500/40 bg-emerald-500/5'
+                      : 'border-zinc-800/80 bg-zinc-950/60 hover:border-zinc-700'
+                  }`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-zinc-100">{trait.name}</span>
+                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
+                        {trait.category}
+                      </span>
+                      <span
+                        className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
+                          isDisadvantage
+                            ? 'bg-amber-500/15 text-amber-400'
+                            : 'bg-cyan-500/15 text-cyan-400'
+                        }`}
+                      >
+                        {trait.baseCost > 0 ? `+${trait.baseCost}` : trait.baseCost} pts
+                        {trait.costType === 'leveled' ? '/nível' : ''}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                      {trait.description}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={isSelected}
+                    onClick={() => handleTryAdd(trait)}
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition ${
+                      isSelected
+                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 cursor-default'
+                        : wouldExceedLimit
+                          ? 'border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 cursor-pointer'
+                          : 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-300 cursor-pointer'
+                    }`}
+                  >
+                    {isSelected ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Adicionada</span>
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-3.5 w-3.5" />
+                        <span>{wouldExceedLimit ? 'Excede' : 'Adicionar'}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+
+            {filteredCatalog.length === 0 && (
+              <div className="rounded-lg border border-dashed border-zinc-800 py-8 text-center text-sm text-zinc-500">
+                Nenhum item encontrado para o filtro atual.
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Right: Selected */}
+        <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 lg:col-span-5">
+          <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-3">
+            <h2 className="text-base font-semibold text-zinc-100">
+              {isDisadvantage ? 'Desvantagens Escolhidas' : 'Vantagens Escolhidas'}
+            </h2>
+            <span
+              className={`rounded px-2 py-0.5 font-mono text-xs font-bold ${
+                isDisadvantage
+                  ? 'bg-amber-500/15 text-amber-400'
+                  : 'bg-emerald-500/15 text-emerald-400'
+              }`}
+            >
+              {totalSelectedCost > 0 ? `+${totalSelectedCost}` : totalSelectedCost} pts
+            </span>
+          </div>
+
+          <div className="max-h-[540px] space-y-2.5 overflow-y-auto pr-1">
+            {selected.map((item) => {
+              const def = catalogMap.get(item.id);
+              if (!def) return null;
+              const cost = calculateTraitCost(item, def);
+
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-lg border border-zinc-800 bg-zinc-950 p-3 space-y-2"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-sm font-semibold text-zinc-100">{def.name}</div>
+                      <div className="text-[11px] text-zinc-500">{def.category}</div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span
+                        className={`font-mono text-xs font-bold ${
+                          isDisadvantage ? 'text-amber-400' : 'text-emerald-400'
+                        }`}
+                      >
+                        {cost > 0 ? `+${cost}` : cost} pts
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLockMessage(null);
+                          onRemove(item.id);
+                        }}
+                        className="rounded p-1 text-zinc-500 transition hover:bg-rose-500/15 hover:text-rose-400 cursor-pointer"
+                        title="Remover"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {def.costType === 'leveled' && (
+                    <div className="flex items-center justify-between rounded bg-zinc-900 px-2.5 py-1.5">
+                      <span className="text-xs text-zinc-400">
+                        Nível (máx. {def.maxLevels})
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={item.level <= 1}
+                          onClick={() => onUpdateLevel(item.id, -1)}
+                          className="flex h-6 w-6 items-center justify-center rounded border border-zinc-700 bg-zinc-950 text-zinc-300 disabled:opacity-30 cursor-pointer"
+                        >
+                          <Minus className="h-3 w-3" />
+                        </button>
+                        <span className="w-6 text-center font-mono text-xs font-bold text-cyan-400">
+                          {item.level}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={item.level >= def.maxLevels}
+                          onClick={() => onUpdateLevel(item.id, 1)}
+                          className="flex h-6 w-6 items-center justify-center rounded border border-zinc-700 bg-zinc-950 text-zinc-300 disabled:opacity-30 cursor-pointer"
+                        >
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <input
+                    type="text"
+                    value={item.customNote ?? ''}
+                    onChange={(e) => onUpdateNote(item.id, e.target.value)}
+                    placeholder="Nota personalizada (ex: idioma, contato, detalhe)..."
+                    className="w-full rounded border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs text-zinc-200 placeholder-zinc-600 focus:border-cyan-500 focus:outline-none"
+                  />
+                </div>
+              );
+            })}
+
+            {selected.length === 0 && (
+              <div className="rounded-lg border border-dashed border-zinc-800 py-10 text-center text-sm text-zinc-500">
+                Nenhuma {isDisadvantage ? 'desvantagem' : 'vantagem'} selecionada ainda.
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
+

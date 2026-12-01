@@ -1,0 +1,303 @@
+[
+  {
+    "id": "dis_codigo_honra_profissional",
+    "name": "Código de Honra (Profissional)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Sempre cumpre contratos aceitos, nunca trai clientes ou colegas de equipe e mantém sigilo profissional."
+  },
+  {
+    "id": "dis_codigo_honra_protetor",
+    "name": "Código de Honra (Soldado / Protetor)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Protege inocentes e civis, nunca abandona feridos da equipe e age com lealdade às ordens legítimas."
+  },
+  {
+    "id": "dis_senso_dever_grupo",
+    "name": "Senso de Dever (Companheiros)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Coloca o bem-estar do grupo de aventureiros/equipe acima do interesse próprio."
+  },
+  {
+    "id": "dis_dever_12",
+    "name": "Dever (Corporação / Órgão - 12-)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Deve responder a convocações, missões e hierarquia de uma agência, polícia ou empregador (quase sempre)."
+  },
+  {
+    "id": "dis_excesso_confianca",
+    "name": "Excesso de Confiança",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Superestima suas capacidades e subestima riscos evidentes; teste de autocontrole (12-) para recuar."
+  },
+  {
+    "id": "dis_curiosidade",
+    "name": "Curiosidade",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Precisa investigar mistérios, arquivos trancados e anomalias mesmo quando prudente ignorá-los (12-)."
+  },
+  {
+    "id": "dis_impulsividade",
+    "name": "Impulsividade",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Prefere agir imediatamente a esperar planos detalhados; teste de autocontrole (12-) em situações tensas."
+  },
+  {
+    "id": "dis_teimosia",
+    "name": "Teimosia",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Dificilmente muda de ideia ou aceita estar errado; causa atrito em negociações (-1 em Reação)."
+  },
+  {
+    "id": "dis_furia",
+    "name": "Fúria (Berserk / Acesso de Raiva)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Ao sofrer ferimentos graves ou provocação extrema, falha em autocontrole (12-) faz atacar sem cautela."
+  },
+  {
+    "id": "dis_avareza",
+    "name": "Avareza",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Relutante em gastar dinheiro ou arriscar bens; exige barganha ou pagamento adiantado."
+  },
+  {
+    "id": "dis_covardia",
+    "name": "Covardia",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "-2 em testes de Pânico e exige teste de autocontrole (12-) para enfrentar perigo físico letal."
+  },
+  {
+    "id": "dis_pacifismo_relutante",
+    "name": "Pacifismo (Relutante em Matar)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Evita força letal contra humanos sempre que possível, priorizando incapacitação não letal."
+  },
+  {
+    "id": "dis_pacifismo_autodefesa",
+    "name": "Pacifismo (Autodefesa Apenas)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Só usa violência quando atacado primeiro e nunca recorre à força mortal, exceto risco extremo."
+  },
+  {
+    "id": "dis_paranoia",
+    "name": "Paranoia",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Desconfia constantemente de vigilância, traição e conspirações; -2 em Reação de estranhos."
+  },
+  {
+    "id": "dis_pesadelos",
+    "name": "Pesadelos",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Teste de Vontade toda noite após traumas; falha causa perda de 1 PF no dia seguinte."
+  },
+  {
+    "id": "dis_insonia",
+    "name": "Insônia (Moderada)",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Dificuldade crônica para dormir, gerando fadiga e penalidade de -1 em testes após noites mal dormidas."
+  },
+  {
+    "id": "dis_fobia_altura",
+    "name": "Acrofobia (Medo de Altura)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Teste de autocontrole (12-) para agir em telhados, helicópteros, passarelas ou penhascos altos."
+  },
+  {
+    "id": "dis_fobia_claustrofobia",
+    "name": "Claustrofobia (Lugares Fechados)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Pânico ou -2 em testes dentro de dutos, elevadores lotados, porta-malas ou túneis estreitos."
+  },
+  {
+    "id": "dis_vicio_tabaco",
+    "name": "Vício (Nicotina / Tabaco)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Vício barato e legal, porém exige pausas frequentes; abstinência causa irritabilidade (-1 em DX/IQ)."
+  },
+  {
+    "id": "dis_vicio_alcool",
+    "name": "Vício (Álcool)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Consumo frequente de bebidas alcoólicas; abstinência gera tremores e penalidades em testes sociais e físicos."
+  },
+  {
+    "id": "dis_inimigo_medio",
+    "name": "Inimigo (Organização / Rival - 9-)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Uma facção, cartel ou rival poderoso busca sabotar ou capturar o personagem ocasionalmente."
+  },
+  {
+    "id": "dis_segredo_grave",
+    "name": "Segredo (Grave)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Informação oculta (crime passado, deserção, vínculo ilegal) que arruinaria sua liberdade se revelada."
+  },
+  {
+    "id": "dis_estigma_social",
+    "name": "Estigma Social (Ficha Criminal)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "-1 em Reação de autoridades e cidadãos comuns quando seu histórico oficial é verificado."
+  },
+  {
+    "id": "dis_miopia",
+    "name": "Visão Ruim (Miopia / Corrigível)",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Sem óculos ou lentes de contato, sofre -6 em visão à distância e -2 em ataques à distância."
+  },
+  {
+    "id": "dis_baixa_tolerancia_dor",
+    "name": "Baixa Tolerância à Dor",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Penalidade de choque dobrada ao sofrer dano e -4 para resistir a atordoamento ou interrogatório."
+  },
+  {
+    "id": "dis_fora_de_forma",
+    "name": "Fora de Forma",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "-1 em testes de HT para evitar inconsciência/doenças e perde PF duas vezes mais rápido."
+  },
+  {
+    "id": "dis_peculiaridade_tique",
+    "name": "Peculiaridade: Tique ou Maneirismo",
+    "category": "Peculiaridade",
+    "costType": "fixed",
+    "baseCost": -1,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Hábito marcante (estalar dedos, mascar chiclete, checar relógio) que facilita ser reconhecido."
+  },
+  {
+    "id": "dis_peculiaridade_linguajar",
+    "name": "Peculiaridade: Jargão Profissional",
+    "category": "Peculiaridade",
+    "costType": "fixed",
+    "baseCost": -1,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Usa termos militares, médicos ou corporativos o tempo todo, mesmo em conversas casuais."
+  },
+  {
+    "id": "dis_peculiaridade_cuidado",
+    "name": "Peculiaridade: Metódico com Equipamento",
+    "category": "Peculiaridade",
+    "costType": "fixed",
+    "baseCost": -1,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Recusa emprestar suas armas ou ferramentas e limpa tudo obsessivamente após cada missão."
+  },
+  {
+    "id": "dis_peculiaridade_cafeina",
+    "name": "Peculiaridade: Dependente de Café/Energético",
+    "category": "Peculiaridade",
+    "costType": "fixed",
+    "baseCost": -1,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Fica mal-humorado e impaciente até tomar sua dose matinal de cafeína."
+  }
+]
+

@@ -1,0 +1,303 @@
+[
+  {
+    "id": "adv_reflexos_combate",
+    "name": "Reflexos em Combate",
+    "category": "Combate",
+    "costType": "fixed",
+    "baseCost": 15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+1 em todas as defesas ativas (Esquiva, Aparar, Bloqueio), +1 em testes de Iniciativa/Saque Rápido e nunca fica congelado pela surpresa."
+  },
+  {
+    "id": "adv_boa_forma",
+    "name": "Boa Forma",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+1 em todos os testes de HT (consciência, morte, resistência) e recupera PF duas vezes mais rápido."
+  },
+  {
+    "id": "adv_muito_boa_forma",
+    "name": "Muito Boa Forma",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+2 em todos os testes de HT, recupera PF duas vezes mais rápido e perde PF pela metade do ritmo normal."
+  },
+  {
+    "id": "adv_hipoalgia",
+    "name": "Hipoalgia (Tolerância à Dor)",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Nunca sofre penalidades por choque de ferimentos, +3 em testes de Vontade contra tortura e +3 em HT contra nocaute ou atordoamento."
+  },
+  {
+    "id": "adv_ambidestria",
+    "name": "Ambidestria",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Usa ambas as mãos com igual precisão, eliminando a penalidade de -4 para a mão inábil."
+  },
+  {
+    "id": "adv_equilibrio_perfeito",
+    "name": "Equilíbrio Perfeito",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+1 em Escalada, Acrobacia e Pilotagem; não precisa testar para permanecer de pé em superfícies estreitas ou escorregadias."
+  },
+  {
+    "id": "adv_flexibilidade",
+    "name": "Flexibilidade",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+3 em Escalada, Fuga e arte marcial de agarre; reduz penalidades por trabalhar em espaços apertados."
+  },
+  {
+    "id": "adv_visao_agucada",
+    "name": "Visão Aguçada",
+    "category": "Sensorial",
+    "costType": "leveled",
+    "baseCost": 2,
+    "costPerLevel": 2,
+    "maxLevels": 5,
+    "description": "+1 por nível em todos os testes de Visão e testes de Percepção baseados na visão."
+  },
+  {
+    "id": "adv_audicao_agucada",
+    "name": "Audição Aguçada",
+    "category": "Sensorial",
+    "costType": "leveled",
+    "baseCost": 2,
+    "costPerLevel": 2,
+    "maxLevels": 5,
+    "description": "+1 por nível em todos os testes de Audição para detectar sons, vozes e passos."
+  },
+  {
+    "id": "adv_visao_noturna",
+    "name": "Visão Noturna",
+    "category": "Sensorial",
+    "costType": "leveled",
+    "baseCost": 1,
+    "costPerLevel": 1,
+    "maxLevels": 9,
+    "description": "Ignora 1 ponto de penalidade por escuridão por nível adquirido (exceto breu absoluto)."
+  },
+  {
+    "id": "adv_nocao_perigo",
+    "name": "Noção do Perigo",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": 15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "O Mestre faz um teste secreto de Percepção quando há emboscadas, armadilhas ou ameaças iminentes."
+  },
+  {
+    "id": "adv_sorte",
+    "name": "Sorte",
+    "category": "Sobrenatural / Destino",
+    "costType": "fixed",
+    "baseCost": 15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Uma vez por hora de jogo real, permite rolar 3 vezes um teste importante e escolher o melhor resultado."
+  },
+  {
+    "id": "adv_destemido",
+    "name": "Destemido",
+    "category": "Mental",
+    "costType": "leveled",
+    "baseCost": 2,
+    "costPerLevel": 2,
+    "maxLevels": 5,
+    "description": "+1 por nível em testes de Pânico/Medo e para resistir à perícia Intimidação."
+  },
+  {
+    "id": "adv_memoria_fotografica",
+    "name": "Memória Fotográfica",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": 10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Memoriza documentos, placas, rostos e layouts com precisão quase absoluta após observação breve."
+  },
+  {
+    "id": "adv_calculadora_instantanea",
+    "name": "Calculadora Instantânea",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": 2,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Realiza cálculos matemáticos complexos instantaneamente de cabeça, útil para balística e finanças."
+  },
+  {
+    "id": "adv_senso_direcao",
+    "name": "Senso de Direção",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Sempre sabe onde fica o norte e recebe +3 em Navegação e Orientação urbana ou selvagem."
+  },
+  {
+    "id": "adv_senso_temporal",
+    "name": "Senso Temporal",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Noção precisa da passagem do tempo sem relógio; útil para sincronizar operações táticas."
+  },
+  {
+    "id": "adv_empatico",
+    "name": "Empatia",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+3 em Detecção de Mentiras, Psicologia e Fortuna; percebe intenções emocionais reais em interações."
+  },
+  {
+    "id": "adv_carisma",
+    "name": "Carisma",
+    "category": "Social",
+    "costType": "leveled",
+    "baseCost": 5,
+    "costPerLevel": 5,
+    "maxLevels": 3,
+    "description": "+1 por nível em testes de Reação de NPCs e em perícias de Liderança, Lábia e Oratória."
+  },
+  {
+    "id": "adv_voz_melodiosa",
+    "name": "Voz Melodiosa",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+2 em Diplomacia, Lábia, Sex Appeal, Canto e Oratória; +2 na reação de quem ouve sua voz."
+  },
+  {
+    "id": "adv_aparencia_atraente",
+    "name": "Aparência Atraente",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 4,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+1 nos testes de Reação de pessoas que possam se sentir atraídas por você."
+  },
+  {
+    "id": "adv_contato_submundo",
+    "name": "Contato (Submundo / Mercado Negro)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Um informante ou fornecedor confiável (NH 12, disponível 9-) para obter rumores, documentos ou peças."
+  },
+  {
+    "id": "adv_contato_oficial",
+    "name": "Contato (Forças de Segurança / Governo)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Um contato dentro da polícia, perícia ou administração pública (NH 12, disponível 9-) para consultas."
+  },
+  {
+    "id": "adv_porte_autorizacao",
+    "name": "Autorização Legal (Porte / Credencial)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Porte de armas oficial, credencial de investigador privado ou licença para itens restritos em NT 8."
+  },
+  {
+    "id": "adv_identidade_alternativa",
+    "name": "Identidade Alternativa",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Possui documentos completos, histórico digital e contas bancárias consistentes sob outro nome."
+  },
+  {
+    "id": "adv_riqueza_confortavel",
+    "name": "Riqueza (Confortável)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Padrão de vida elevado em campanha (dobro dos recursos iniciais ou renda estável superior — consulte o Mestre)."
+  },
+  {
+    "id": "adv_resistente_doenca",
+    "name": "Resistente a Doenças (+8)",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+8 em todos os testes de HT para resistir a infecções, vírus, bactérias e doenças comuns."
+  },
+  {
+    "id": "adv_recuperacao_rapida",
+    "name": "Recuperação Rápida",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+5 em testes de HT para se recuperar de atordoamento, nocaute e ferimentos graves."
+  },
+  {
+    "id": "adv_sono_leve",
+    "name": "Sono Leve",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Acorda imediatamente ao menor ruído suspeito sem sofrer penalidades por despertar súbito."
+  },
+  {
+    "id": "adv_idioma_adicional",
+    "name": "Idioma Adicional (Fluente)",
+    "category": "Social",
+    "costType": "leveled",
+    "baseCost": 6,
+    "costPerLevel": 6,
+    "maxLevels": 4,
+    "description": "Domínio falado e escrito de um idioma estrangeiro (ex: Inglês, Espanhol, Mandarim) sem sotaque limitante."
+  }
+]
+

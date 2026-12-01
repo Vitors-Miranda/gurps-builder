@@ -1,0 +1,642 @@
+[
+  {
+    "id": "skl_armas_fogo_pistola",
+    "name": "Armas de Fogo (Pistola)",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Uso de pistolas semiautomáticas, revólveres e armas curtas de fogo."
+  },
+  {
+    "id": "skl_armas_fogo_rifle",
+    "name": "Armas de Fogo (Rifle)",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Uso de carabinas, rifles de assalto e fuzis de precisão."
+  },
+  {
+    "id": "skl_armas_fogo_espingarda",
+    "name": "Armas de Fogo (Espingarda)",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Uso de espingardas calibre 12 de ação pump ou semiautomáticas."
+  },
+  {
+    "id": "skl_armas_fogo_submetralhadora",
+    "name": "Armas de Fogo (Submetralhadora)",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Controle de rajadas e fogo automático em submetralhadoras compactas."
+  },
+  {
+    "id": "skl_arco",
+    "name": "Arco / Besta",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Disparo silencioso com arcos compostos ou bestas táticas modernas."
+  },
+  {
+    "id": "skl_arremesso",
+    "name": "Arremesso",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-3",
+    "description": "Lançamento preciso de objetos, granadas, latas de fumaça ou facas."
+  },
+  {
+    "id": "skl_faca",
+    "name": "Faca",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Combate com facas táticas, canivetes e adagas curtas."
+  },
+  {
+    "id": "skl_espada_curta",
+    "name": "Espada Curta / Bastão",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Uso de cassetetes, tonfas, bastões retráteis e facões."
+  },
+  {
+    "id": "skl_briga",
+    "name": "Briga",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "Sem padrão",
+    "description": "Luta de rua prática com socos, chutes, cabeçadas e uso de soco inglês."
+  },
+  {
+    "id": "skl_carate",
+    "name": "Caratê / Krav Maga",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "H",
+    "default": "Sem padrão",
+    "description": "Treino marcial avançado de golpes de impacto com bônus de dano e aparar."
+  },
+  {
+    "id": "skl_judo",
+    "name": "Judô / Jiu-Jitsu",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "H",
+    "default": "Sem padrão",
+    "description": "Arremessos, imobilizações, chaves articulares e defesa contra agarrões."
+  },
+  {
+    "id": "skl_luta_greco_romana",
+    "name": "Luta Corpo a Corpo (Grappling)",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "Sem padrão",
+    "description": "Agarramento, derrubada e controle físico de oponentes."
+  },
+  {
+    "id": "skl_furtividade",
+    "name": "Furtividade",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Mover-se silenciosamente e permanecer oculto em sombras ou coberturas."
+  },
+  {
+    "id": "skl_acrobacia",
+    "name": "Acrobacia",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "H",
+    "default": "DX-6",
+    "description": "Rolamentos, saltos ornamentais, quedas amortecidas e manobras ágeis."
+  },
+  {
+    "id": "skl_escalada",
+    "name": "Escalada",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Subir muros, fachadas, cordas e rochas com segurança."
+  },
+  {
+    "id": "skl_corrida",
+    "name": "Corrida",
+    "category": "Furtividade e Movimento",
+    "attribute": "HT",
+    "difficulty": "A",
+    "default": "HT-5",
+    "description": "Controle de fôlego em perseguições, sprints e marchas forçadas."
+  },
+  {
+    "id": "skl_natacao",
+    "name": "Natação",
+    "category": "Furtividade e Movimento",
+    "attribute": "HT",
+    "difficulty": "E",
+    "default": "HT-4",
+    "description": "Nadar em águas agitadas, mergulhar e resistir a afogamento."
+  },
+  {
+    "id": "skl_conducao_automovel",
+    "name": "Condução (Automóvel)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Direção defensiva e ofensiva de carros, SUVs e utilitários em alta velocidade."
+  },
+  {
+    "id": "skl_conducao_moto",
+    "name": "Condução (Motocicleta)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Pilotagem ágil de motos em trânsito urbano e terrenos irregulares."
+  },
+  {
+    "id": "skl_operacao_computadores",
+    "name": "Operação de Computadores",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "E",
+    "default": "IQ-4",
+    "description": "Uso avançado de sistemas operacionais, redes, buscas e softwares NT 8."
+  },
+  {
+    "id": "skl_programacao",
+    "name": "Programação de Computadores",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "Sem padrão",
+    "description": "Escrever scripts, analisar código, criar exploits e invadir sistemas protegidos."
+  },
+  {
+    "id": "skl_eletronicos_seguranca",
+    "name": "Op. Eletrônicos (Segurança)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Instalar ou burlar alarmes, câmeras CFTV, leitores biométricos e travas eletrônicas."
+  },
+  {
+    "id": "skl_eletronicos_comunicacoes",
+    "name": "Op. Eletrônicos (Comunicações)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Uso e interceptação de rádios criptografados, drones e transmissores."
+  },
+  {
+    "id": "skl_arrombamento",
+    "name": "Arrombamento",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Abertura silenciosa de fechaduras mecânicas, cadeados e cofres simples."
+  },
+  {
+    "id": "skl_mecanica_auto",
+    "name": "Mecânica (Automóveis)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Diagnóstico, reparo improvisado e sabotagem de motores e veículos."
+  },
+  {
+    "id": "skl_primeiros_socorros",
+    "name": "Primeiros Socorros",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "E",
+    "default": "IQ-4",
+    "description": "Estancar hemorragias, aplicar torniquetes, estabilizar feridos e curar PV em campo."
+  },
+  {
+    "id": "skl_medicina",
+    "name": "Medicina",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Diagnóstico clínico, prescrição, toxicologia e tratamento médico completo."
+  },
+  {
+    "id": "skl_sobrevivencia",
+    "name": "Sobrevivência",
+    "category": "Médica e Sobrevivência",
+    "attribute": "Per",
+    "difficulty": "A",
+    "default": "Per-5",
+    "description": "Obter água, abrigo, fogo e orientação em ambientes hostis ou isolados."
+  },
+  {
+    "id": "skl_navegacao",
+    "name": "Navegação (Terra)",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Leitura de mapas topográficos, bússola, GPS e cálculo de rotas."
+  },
+  {
+    "id": "skl_investigacao",
+    "name": "Investigação (Criminologia)",
+    "category": "Investigação e Percepção",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Análise de cenas de crime, coleta de evidências forenses e dedução."
+  },
+  {
+    "id": "skl_busca",
+    "name": "Busca",
+    "category": "Investigação e Percepção",
+    "attribute": "Per",
+    "difficulty": "A",
+    "default": "Per-5",
+    "description": "Revista minuciosa de ambientes, veículos e pessoas para achar itens ocultos."
+  },
+  {
+    "id": "skl_observacao",
+    "name": "Observação",
+    "category": "Investigação e Percepção",
+    "attribute": "Per",
+    "difficulty": "A",
+    "default": "Per-5",
+    "description": "Vigilância de alvos, detecção de perseguição e identificação de detalhes táticos."
+  },
+  {
+    "id": "skl_deteccao_mentiras",
+    "name": "Detecção de Mentiras",
+    "category": "Investigação e Percepção",
+    "attribute": "Per",
+    "difficulty": "H",
+    "default": "Per-6",
+    "description": "Leitura de linguagem corporal e inconsistências para saber se alguém mente."
+  },
+  {
+    "id": "skl_labia",
+    "name": "Lábia",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Mentir rápido, disfarçar intenções e convencer pessoas sob pressão."
+  },
+  {
+    "id": "skl_diplomacia",
+    "name": "Diplomacia",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Negociação de alto nível, mediação de crises e acordos formais."
+  },
+  {
+    "id": "skl_intimidacao",
+    "name": "Intimidação",
+    "category": "Social",
+    "attribute": "Will",
+    "difficulty": "A",
+    "default": "Will-5",
+    "description": "Coagir, ameaçar e impor autoridade pelo porte ou postura."
+  },
+  {
+    "id": "skl_manha",
+    "name": "Manha (Streetwise)",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Navegar no submundo urbano, encontrar mercado negro e obter informações nas ruas."
+  },
+  {
+    "id": "skl_interrogacao",
+    "name": "Interrogação",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Extrair informações de suspeitos mediante técnica psicológica e pressão."
+  },
+  {
+    "id": "skl_rastreamento",
+    "name": "Rastreamento",
+    "category": "Investigação e Percepção",
+    "attribute": "Per",
+    "difficulty": "A",
+    "default": "Per-5",
+    "description": "Seguir rastros de Cascas Lunares, saqueadores e comboios em escombros ou trilhas."
+  },
+  {
+    "id": "skl_camuflagem",
+    "name": "Camuflagem",
+    "category": "Furtividade e Movimento",
+    "attribute": "IQ",
+    "difficulty": "E",
+    "default": "IQ-4",
+    "description": "Ocultar acampamentos, veículos e postos de vigia contra patrulhas e observadores."
+  },
+  {
+    "id": "skl_armadilhas",
+    "name": "Armadilhas",
+    "category": "Tática e Operações",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Montar, identificar e desarmar laços, minas improvisadas e alarmes de perímetro."
+  },
+  {
+    "id": "skl_meteorologia",
+    "name": "Meteorologia",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Prever tempestades, neblinas densas e janelas de nuvens em fases críticas da Lua."
+  },
+  {
+    "id": "skl_astronomia",
+    "name": "Astronomia / Ciclos Lunares",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Calcular horários de nascer, apogeu e abertura do Olho na Lua para expedições."
+  },
+  {
+    "id": "skl_naturalista",
+    "name": "Naturalista",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Identificar plantas comestíveis, fauna mutada e fontes seguras de água em zonas selvagens."
+  },
+  {
+    "id": "skl_venenos",
+    "name": "Venenos / Toxinas",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Reconhecer e neutralizar esporos de anomalias, toxinas biológicas e água contaminada."
+  },
+  {
+    "id": "skl_agricultura",
+    "name": "Agricultura",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Cultivo de subsistência em zonas rurais e estufas protegidas da radiação lunar."
+  },
+  {
+    "id": "skl_tatica",
+    "name": "Tática",
+    "category": "Tática e Operações",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Planejar emboscadas, flanqueamentos, posicionamento de grupo e rotas de extração."
+  },
+  {
+    "id": "skl_lideranca",
+    "name": "Liderança",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Coordenar expedições, manter a moral sob pânico e organizar turnos de vigília."
+  },
+  {
+    "id": "skl_estrategia",
+    "name": "Estratégia",
+    "category": "Tática e Operações",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Planejamento logístico de longas travessias, suprimentos e defesa de assentamentos."
+  },
+  {
+    "id": "skl_soldado",
+    "name": "Soldado",
+    "category": "Tática e Operações",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Rotina de campo, limpeza de armamento, escavação de abrigos e marcha disciplinada."
+  },
+  {
+    "id": "skl_saque_rapido",
+    "name": "Saque Rápido",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "Sem padrão",
+    "description": "Sacar pistola, lâmina ou carregador instantaneamente sem gastar manobra de Preparar."
+  },
+  {
+    "id": "skl_demolicao",
+    "name": "Explosivos (Demolição)",
+    "category": "Tática e Operações",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Preparar cargas improvisadas para abrir portas seladas em ruínas e Portos abandonados."
+  },
+  {
+    "id": "skl_nrbq",
+    "name": "Traje de Risco (NRBQ)",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Operar trajes selados, máscaras e descontaminação contra radiação lunar e esporos."
+  },
+  {
+    "id": "skl_diagnostico",
+    "name": "Diagnóstico",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Identificar sintomas de exposição lunar, infecções anômalas e gravidade de traumas."
+  },
+  {
+    "id": "skl_cirurgia",
+    "name": "Cirurgia",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "VH",
+    "default": "IQ-4 (Medicina)",
+    "description": "Extração de projéteis, suturas profundas e intervenções médicas emergenciais em campo."
+  },
+  {
+    "id": "skl_farmacia",
+    "name": "Farmácia (Manipulação)",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Preparar antissépticos, estimulantes e compostos estabilizadores a partir de insumos."
+  },
+  {
+    "id": "skl_psicologia",
+    "name": "Psicologia",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Avaliar traumas pós-colapso, prever surtos de Lunáticos e acalmar sobreviventes."
+  },
+  {
+    "id": "skl_comercio",
+    "name": "Comércio (Escambo)",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Avaliar valor de troca de Cristais Pálidos, munição e suprimentos com Mercantes."
+  },
+  {
+    "id": "skl_avaliacao",
+    "name": "Avaliação (Artefatos & Sucata)",
+    "category": "Investigação e Percepção",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Estimar integridade, autenticidade e valor de relíquias recuperadas nas cidades."
+  },
+  {
+    "id": "skl_conhecimento_area",
+    "name": "Conhecimento de Área (Ruínas)",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "E",
+    "default": "IQ-4",
+    "description": "Conhecer túneis, abrigos contra a Lua cheia, zonas mortas e fronteiras de facções."
+  },
+  {
+    "id": "skl_ocultismo_lunar",
+    "name": "Ocultismo / Fenômenos Lunares",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Estudar rituais de Lunáticos, padrões de anomalias e relatos sobre o Olho na Lua."
+  },
+  {
+    "id": "skl_fisica_radiacao",
+    "name": "Física (Radiação e Anomalias)",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "VH",
+    "default": "IQ-6",
+    "description": "Medir assinaturas eletromagnéticas, anomalias físicas e propriedades de Cristais Pálidos."
+  },
+  {
+    "id": "skl_biologia",
+    "name": "Biologia",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "VH",
+    "default": "IQ-6",
+    "description": "Analisar mutações de Cascas Lunares e anomalias biológicas sem se expor ao contágio."
+  },
+  {
+    "id": "skl_leitura_labial",
+    "name": "Leitura Labial",
+    "category": "Investigação e Percepção",
+    "attribute": "Per",
+    "difficulty": "A",
+    "default": "Per-10",
+    "description": "Compreender diálogos à distância com binóculos mantendo silêncio de rádio."
+  },
+  {
+    "id": "skl_disfarce",
+    "name": "Disfarce",
+    "category": "Furtividade e Movimento",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Alterar aparência e vestimenta para infiltrar territórios da Nova Ordem ou saqueadores."
+  },
+  {
+    "id": "skl_falsificacao",
+    "name": "Falsificação",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Forjar salvo-condutos, credenciais de Portos e registros de favores comerciais."
+  },
+  {
+    "id": "skl_punga",
+    "name": "Prestidigitação / Punga",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "H",
+    "default": "DX-6",
+    "description": "Ocultar pequenos cristais, chaves ou lâminas e subtrair itens sem ser notado."
+  },
+  {
+    "id": "skl_contrabando",
+    "name": "Contrabando",
+    "category": "Furtividade e Movimento",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Esconder carga proibida em mochilas, veículos e postos de vistoria murados."
+  },
+  {
+    "id": "skl_trato_social",
+    "name": "Trato Social (Savoir-Faire)",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "E",
+    "default": "IQ-4",
+    "description": "Seguir protocolos da Nova Ordem, neutralidade dos Bibliotecários ou códigos de Mercantes."
+  },
+  {
+    "id": "skl_caminhada",
+    "name": "Caminhada (Marcha)",
+    "category": "Furtividade e Movimento",
+    "attribute": "HT",
+    "difficulty": "A",
+    "default": "HT-5",
+    "description": "Sustentar longas travessias a pé carregando equipamento por dias sem exaustão."
+  },
+  {
+    "id": "skl_garimpo",
+    "name": "Garimpo (Scrounging)",
+    "category": "Investigação e Percepção",
+    "attribute": "Per",
+    "difficulty": "E",
+    "default": "Per-4",
+    "description": "Encontrar peças utilizáveis, remédios ou munição em escombros urbanos já vasculhados."
+  }
+]
+

@@ -1,0 +1,86 @@
+{
+  "title": "O Espreitar da Lua",
+  "subtitle": "Cenário Pós-Apocalíptico • Humanos NT 8 • Sobrevivência & Expedições",
+  "year": "Ano 2030",
+  "overview": {
+    "summary": "Em 2030 — dez anos após um olho colossal surgir na Lua e colapsar a civilização — a humanidade sobrevive entre ruínas, facções cautelosas e fenômenos lunares mortais.",
+    "highlights": [
+      {
+        "id": "lua_fases",
+        "title": "A Lua e Suas Fases",
+        "badge": "Ameaça Constante",
+        "description": "A Lua permanece sempre visível no céu e suas fases indicam a abertura do olho. Ficar exposto à luz da lua cheia aberta é fatal."
+      },
+      {
+        "id": "radiacao_anomalias",
+        "title": "Radiação Lunar, Cristais e Cascas",
+        "badge": "Perigo Biológico & Físico",
+        "description": "A radiação lunar gera Cristais Pálidos, transforma humanos expostos em Cascas Lunares (monstros sem mente) e cria Anomalias (Biológicas, Físicas e Ambientais) além de Artefatos raros."
+      },
+      {
+        "id": "economia_escambo",
+        "title": "Economia de Escambo e Informação",
+        "badge": "Recursos (R$ 5.000)",
+        "description": "O dinheiro tradicional perdeu valor; a economia gira em torno de escambo, munição, suprimentos e informação. Os 5.000 iniciais da ficha representam o poder de compra do personagem em recursos e trocas."
+      }
+    ]
+  },
+  "factions": [
+    {
+      "id": "fac_nova_ordem",
+      "name": "Nova Ordem",
+      "alignment": "Cautelosos / Hostis a Forasteiros",
+      "territory": "Bases muradas e subterrâneas (Portos)",
+      "description": "Militares e cientistas organizados em bases muradas e subterrâneas chamadas Portos. Detêm alta tecnologia, disciplina rígida e tratam forasteiros com forte desconfiança ou hostilidade."
+    },
+    {
+      "id": "fac_bibliotecarios",
+      "name": "Bibliotecários",
+      "alignment": "Neutros (Pacto de Não-Agressão)",
+      "territory": "Entrepostos e rotas mapeadas",
+      "description": "Comerciantes de mapas, guias de expedição e conhecimento sobre anomalias e ruínas. Operam sob um pacto estrito de neutralidade e não-agressão entre as facções."
+    },
+    {
+      "id": "fac_mercantes",
+      "name": "Mercantes",
+      "alignment": "Pragmáticos / Comerciais",
+      "territory": "Rotas rurais e feiras fortificadas",
+      "description": "Mestres do escambo que conectam assentamentos isolados e operam um sistema rigoroso de favores, dívidas e contratos comerciais."
+    },
+    {
+      "id": "fac_lunaticos",
+      "name": "Lunáticos",
+      "alignment": "Imprevisíveis / Fanáticos",
+      "territory": "Zonas urbanas e áreas de alta radiação",
+      "description": "Cultistas noturnos imprevisíveis que adoram a Lua e manipulam fenômenos lunares, frequentemente entrando em conflito com expedicionários e sobreviventes."
+    },
+    {
+      "id": "fac_independentes",
+      "name": "Grupos Independentes",
+      "alignment": "Variável (Aliados ou Hostis)",
+      "territory": "Zonas rurais e áreas remotas",
+      "description": "Comunidades rurais autossuficientes, sobreviventes isolados tentando manter a normalidade e bandos de saqueadores oportunistas."
+    }
+  ],
+  "environments": [
+    {
+      "id": "env_cidades",
+      "name": "Cidades",
+      "riskLevel": "Risco Altíssimo",
+      "description": "Ruínas urbanas de altíssimo risco, repletas de Cascas Lunares, grupos de Lunáticos e anomalias densas — mas também onde se encontram os artefatos raros e suprimentos mais valiosos."
+    },
+    {
+      "id": "env_zonas_rurais",
+      "name": "Zonas Rurais",
+      "riskLevel": "Risco Moderado",
+      "description": "Áreas abertas e periféricas onde ficam a maioria dos acampamentos, fazendas fortificadas e rotas de mercantes que sustentam o comércio de escambo."
+    },
+    {
+      "id": "env_natureza",
+      "name": "Natureza",
+      "riskLevel": "Risco Remoto / Emboscadas",
+      "description": "Regiões selvagens e isoladas com poucas anomalias lunares, porém distantes de abrigo contra fases críticas da Lua e alvo frequente de saqueadores."
+    }
+  ]
+}
+
