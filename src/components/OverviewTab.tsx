@@ -126,7 +126,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
       {/* Left Column (~70%): Attributes Diamond + Secondary Mini-Cards + Featured Skills */}
       <div className="space-y-5 xl:col-span-8">
         {/* Attributes Diagram Card */}
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900/90 p-5">
+        <section className="rounded-xl border border-zinc-800 bg-zinc-900/90 p-3 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-100">

@@ -85,24 +85,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
     mobileLabel: string;
     badge?: string;
     mobileBadge?: number;
+    showInMobileBottom?: boolean;
     icon: React.ReactNode;
   }[] = [
     {
       id: 'overview',
       label: 'Visão Geral',
       mobileLabel: 'Geral',
+      showInMobileBottom: true,
       icon: <LayoutDashboard className="h-4 w-4" />,
     },
     {
       id: 'identity',
       label: 'Identidade & Lore',
       mobileLabel: 'Identidade',
+      showInMobileBottom: false,
       icon: <UserCheck className="h-4 w-4" />,
     },
     {
       id: 'attributes',
       label: 'Atributos',
       mobileLabel: 'Atributos',
+      showInMobileBottom: true,
       icon: <Activity className="h-4 w-4" />,
     },
     {
@@ -111,6 +115,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       mobileLabel: 'Traços',
       badge: `${traitsCount}`,
       mobileBadge: traitsCount,
+      showInMobileBottom: true,
       icon: <Sparkles className="h-4 w-4" />,
     },
     {
@@ -119,6 +124,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       mobileLabel: 'Perícias',
       badge: `${counts.skills}`,
       mobileBadge: counts.skills,
+      showInMobileBottom: true,
       icon: <BookOpen className="h-4 w-4" />,
     },
     {
@@ -127,15 +133,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
       mobileLabel: 'Loja',
       badge: `${counts.inventory}`,
       mobileBadge: counts.inventory,
+      showInMobileBottom: true,
       icon: <Backpack className="h-4 w-4" />,
     },
     {
       id: 'summary',
       label: 'Resumo / Exportar',
       mobileLabel: 'Resumo',
+      showInMobileBottom: false,
       icon: <FileText className="h-4 w-4" />,
     },
   ];
+
+  const mobileBottomItems = navItems.filter((item) => item.showInMobileBottom);
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-zinc-950/95 border-r border-zinc-800/90">
@@ -294,12 +304,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Sticky Top Bar Mobile (< lg) */}
-      <header className="no-print sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-950/95 px-3 py-2 backdrop-blur-md lg:hidden">
+      <header className="no-print sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-950/95 px-2.5 py-2 backdrop-blur-md lg:hidden">
         <div className="min-w-0 flex-1">
           <div className="truncate text-xs font-bold text-zinc-100">
             {characterName.trim() || 'Operativo Sem Nome'}
           </div>
-          <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[10px]">
+          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px]">
             <span
               className={`font-semibold ${
                 pointsNegative
@@ -309,7 +319,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     : 'text-emerald-400'
               }`}
             >
-              {derived.remainingPoints} / {CAMPAIGN_CONFIG.MAX_POINTS} pts
+              {derived.remainingPoints}/{CAMPAIGN_CONFIG.MAX_POINTS} pts
             </span>
             <span className="text-zinc-600">•</span>
             <span
@@ -321,20 +331,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     : 'text-zinc-400'
               }`}
             >
-              Desv {derived.disadvantagesCost} / {CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS}
+              {derived.disadvantagesCost}/{CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS}
             </span>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => onSelectTab('identity')}
+            title="Identidade & Lore"
+            aria-label="Identidade & Lore"
+            className={`flex h-7 w-7 items-center justify-center rounded-lg border transition active:scale-95 cursor-pointer ${
+              activeTab === 'identity'
+                ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-300'
+                : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white'
+            }`}
+          >
+            <UserCheck className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectTab('summary')}
+            title="Resumo / Exportar PDF"
+            aria-label="Resumo / Exportar PDF"
+            className={`flex h-7 w-7 items-center justify-center rounded-lg border transition active:scale-95 cursor-pointer ${
+              activeTab === 'summary'
+                ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-300'
+                : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white'
+            }`}
+          >
+            <FileText className="h-3.5 w-3.5" />
+          </button>
+
           <button
             type="button"
             onClick={onOpenSettingGuide}
             title="Cenário do Jogo"
             aria-label="Cenário do Jogo"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/35 bg-cyan-500/10 text-cyan-300 transition active:scale-95 cursor-pointer"
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-500/35 bg-cyan-500/10 text-cyan-300 transition active:scale-95 cursor-pointer"
           >
-            <Moon className="h-4 w-4" />
+            <Moon className="h-3.5 w-3.5" />
           </button>
 
           <button
@@ -342,9 +380,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={onOpenAiGenerator}
             title="Gerar com I.A."
             aria-label="Gerar com I.A."
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 transition active:scale-95 cursor-pointer"
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 transition active:scale-95 cursor-pointer"
           >
-            <Sparkles className="h-4 w-4" />
+            <Sparkles className="h-3.5 w-3.5" />
           </button>
 
           <button
@@ -352,27 +390,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={onReset}
             title="Nova Ficha"
             aria-label="Nova Ficha"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 transition hover:text-rose-300 active:scale-95 cursor-pointer"
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 transition hover:text-rose-300 active:scale-95 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
         </div>
       </header>
 
-      {/* Fixed Bottom Navigation Bar Mobile (< lg) */}
+      {/* Fixed Bottom Navigation Bar Mobile (< lg) — 5 equal columns, zero overflow */}
       <nav
         aria-label="Navegação inferior"
         className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md lg:hidden"
       >
-        <div className="flex items-center justify-between gap-1 overflow-x-auto px-2 py-1.5">
-          {navItems.map((item) => {
+        <div className="grid w-full grid-cols-5 px-1 py-1">
+          {mobileBottomItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`relative flex min-w-[54px] flex-1 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg px-2 py-1.5 text-[10px] font-medium transition cursor-pointer ${
+                className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-[10px] font-medium transition cursor-pointer ${
                   isActive
                     ? 'bg-emerald-500/15 text-emerald-300'
                     : 'text-zinc-400 hover:text-zinc-200'
@@ -381,11 +419,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <span className={isActive ? 'text-emerald-400' : 'text-zinc-400'}>
                   {item.icon}
                 </span>
-                <span className="whitespace-nowrap">{item.mobileLabel}</span>
+                <span className="w-full truncate text-center leading-tight">
+                  {item.mobileLabel}
+                </span>
 
                 {item.mobileBadge !== undefined && item.mobileBadge > 0 && (
                   <span
-                    className={`absolute right-1.5 top-0.5 min-w-[15px] rounded-full px-1 text-center font-mono text-[9px] font-bold leading-tight ${
+                    className={`absolute right-2 top-0.5 min-w-[14px] rounded-full px-1 text-center font-mono text-[9px] font-bold leading-tight ${
                       isActive
                         ? 'bg-emerald-500 text-zinc-950'
                         : 'bg-zinc-800 text-cyan-300'

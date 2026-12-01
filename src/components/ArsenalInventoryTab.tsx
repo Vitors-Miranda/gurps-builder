@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Backpack,
@@ -155,6 +155,24 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [storeCategory, setStoreCategory] = useState<string>('Tudo');
+  const [mobileView, setMobileView] = useState<'store' | 'backpack'>('store');
+  const [counterPulse, setCounterPulse] = useState(false);
+
+  const totalInventoryUnits = useMemo(
+    () => inventory.reduce((sum, item) => sum + item.quantity, 0),
+    [inventory]
+  );
+  const prevUnitsRef = useRef(totalInventoryUnits);
+
+  useEffect(() => {
+    if (totalInventoryUnits > prevUnitsRef.current) {
+      setCounterPulse(true);
+      const timer = window.setTimeout(() => setCounterPulse(false), 650);
+      prevUnitsRef.current = totalInventoryUnits;
+      return () => window.clearTimeout(timer);
+    }
+    prevUnitsRef.current = totalInventoryUnits;
+  }, [totalInventoryUnits]);
 
   const weaponsMap = useMemo(() => new Map(weapons.map((w) => [w.id, w])), [weapons]);
   const equipmentMap = useMemo(() => new Map(equipment.map((e) => [e.id, e])), [equipment]);
@@ -221,7 +239,6 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
     return map;
   }, [inventory]);
 
-  // Encumbrance visual bar relative to Medium Load (3×BL) / Max Safe (6×BL)
   const lightLimitKg = derived.basicLiftKg * 2;
   const mediumLimitKg = derived.basicLiftKg * 3;
   const maxScaleKg = Math.max(0.1, derived.basicLiftKg * 6);
@@ -229,35 +246,35 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
     100,
     Math.round((derived.carriedWeightKg / maxScaleKg) * 100)
   );
-  const lightMarkerPct = Math.round((lightLimitKg / maxScaleKg) * 100); // 33%
-  const mediumMarkerPct = Math.round((mediumLimitKg / maxScaleKg) * 100); // 50%
+  const lightMarkerPct = Math.round((lightLimitKg / maxScaleKg) * 100);
+  const mediumMarkerPct = Math.round((mediumLimitKg / maxScaleKg) * 100);
 
   return (
-    <div className="flex flex-col gap-3 lg:h-[calc(100vh-132px)] lg:overflow-hidden">
+    <div className="flex flex-col gap-2.5 lg:gap-3 lg:h-[calc(100vh-132px)] lg:overflow-hidden">
       {/* Slim Tactical HUD Bar */}
-      <div className="shrink-0 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-zinc-800 bg-zinc-900/95 px-4 py-2">
-        <div className="flex items-center gap-2.5">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl border border-zinc-800 bg-zinc-900/95 px-3 py-1.5 lg:px-4 lg:py-2">
+        <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-            Saldo Restante
+            Saldo
           </span>
           <span
-            className={`font-mono text-sm font-bold ${
+            className={`font-mono text-xs sm:text-sm font-bold ${
               derived.budgetExceeded ? 'text-rose-400' : 'text-emerald-400'
             }`}
           >
             {formatCurrency(derived.remainingMoney)}
           </span>
-          <span className="font-mono text-[11px] text-zinc-500">
+          <span className="hidden sm:inline font-mono text-[11px] text-zinc-500">
             / {formatCurrency(CAMPAIGN_CONFIG.STARTING_MONEY)}
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-            Carga Equipada
+            Carga
           </span>
           <span
-            className={`font-mono text-sm font-bold ${
+            className={`font-mono text-xs sm:text-sm font-bold ${
               derived.encumbrance.isOverloaded
                 ? 'text-rose-400'
                 : derived.encumbrance.level > 0
@@ -265,146 +282,217 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
                   : 'text-cyan-400'
             }`}
           >
-            {derived.carriedWeightKg.toFixed(1)} / {derived.basicLiftKg.toFixed(1)} kg
+            {derived.carriedWeightKg.toFixed(1)}/{derived.basicLiftKg.toFixed(1)} kg
           </span>
-          <span className="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+          <span className="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 font-mono text-[9px] sm:text-[10px] text-zinc-300">
             {derived.encumbrance.label}
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-            Esquiva & Desl.
+            Esq
           </span>
-          <span className="font-mono text-sm font-bold text-emerald-400">
-            Esq {derived.encumbrance.isOverloaded ? '0' : derived.currentDodge}
+          <span className="font-mono text-xs sm:text-sm font-bold text-emerald-400">
+            {derived.encumbrance.isOverloaded ? '0' : derived.currentDodge}
           </span>
           <span className="text-zinc-600">•</span>
-          <span className="font-mono text-sm font-bold text-zinc-100">
-            {derived.currentMove} m/t
+          <span className="font-mono text-xs sm:text-sm font-bold text-zinc-100">
+            {derived.currentMove}m
           </span>
-          {derived.encumbrance.dodgePenalty > 0 && (
-            <span className="font-mono text-[10px] text-amber-400">
-              (-{derived.encumbrance.dodgePenalty} carga)
-            </span>
-          )}
         </div>
       </div>
 
       {/* Compact Horizontal Primary Weapon Quick-Slots */}
-      <div className="shrink-0 grid grid-cols-1 gap-3 lg:grid-cols-2">
+      <div className="shrink-0 grid grid-cols-2 gap-2 lg:gap-3">
         {/* Melee Quick-Slot */}
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900/90 px-3 py-2">
-          <div className="flex items-center gap-2">
+        <section className="rounded-xl border border-zinc-800 bg-zinc-900/90 px-2.5 py-1.5 lg:px-3 lg:py-2">
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2">
             <div className="flex items-center gap-1.5 shrink-0">
               <Sword className="h-3.5 w-3.5 text-cyan-400" />
-              <span className="text-xs font-semibold text-zinc-200">Corpo a Corpo</span>
+              <span className="text-[11px] lg:text-xs font-semibold text-zinc-200">
+                Corpo a Corpo
+              </span>
             </div>
 
             <select
               value={primaryMeleeWeaponId ?? ''}
               onChange={(e) => onSelectPrimaryWeapon('melee', e.target.value || null)}
               aria-label="Arma Corpo a Corpo Principal"
-              className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-100 focus:border-cyan-500 focus:outline-none"
+              className="min-w-0 w-full flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-1 text-[11px] lg:text-xs text-zinc-100 focus:border-cyan-500 focus:outline-none"
             >
-              <option value="">-- Selecionar arma corpo a corpo --</option>
+              <option value="">-- Nenhuma --</option>
               {meleeWeapons.map((w) => (
                 <option key={w.id} value={w.id}>
-                  {w.name} ({formatCurrency(w.cost)} • {w.weightKg} kg)
+                  {w.name} ({formatCurrency(w.cost)})
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-            {selectedMelee ? (
-              <>
-                <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 text-cyan-300">
-                  Dano: <strong>{selectedMelee.damage}</strong>
-                </span>
-                <span className="rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-300">
-                  Alc: {selectedMelee.reach} | Aparar: {selectedMelee.parry}
-                </span>
-                <span
-                  className={`rounded border px-1.5 py-0.5 ${
-                    characterST < selectedMelee.minST
-                      ? 'border-rose-500/50 bg-rose-500/10 text-rose-300 font-bold'
-                      : 'border-zinc-800 bg-zinc-950 text-emerald-300'
-                  }`}
-                >
-                  ST Mín: {selectedMelee.minST}
-                </span>
-                <span className="rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-400">
-                  {selectedMelee.weightKg.toFixed(2)} kg
-                </span>
-              </>
-            ) : (
-              <span className="text-zinc-500">
-                Slot rápido vazio — selecione acima para equipar automaticamente.
+          {selectedMelee ? (
+            <div className="mt-1.5 flex flex-wrap items-center gap-1 font-mono text-[9px] lg:text-[10px]">
+              <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 text-cyan-300">
+                <strong>{selectedMelee.damage}</strong>
               </span>
-            )}
-          </div>
+              <span className="hidden sm:inline rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-300">
+                Alc {selectedMelee.reach} | Ap {selectedMelee.parry}
+              </span>
+              <span
+                className={`rounded border px-1.5 py-0.5 ${
+                  characterST < selectedMelee.minST
+                    ? 'border-rose-500/50 bg-rose-500/10 text-rose-300 font-bold'
+                    : 'border-zinc-800 bg-zinc-950 text-emerald-300'
+                }`}
+              >
+                ST {selectedMelee.minST}
+              </span>
+              <span className="rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-400">
+                {selectedMelee.weightKg.toFixed(1)}kg
+              </span>
+            </div>
+          ) : (
+            <div className="mt-1 hidden font-mono text-[10px] text-zinc-500 lg:block">
+              Slot rápido vazio — selecione acima para equipar automaticamente.
+            </div>
+          )}
         </section>
 
         {/* Ranged Quick-Slot */}
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900/90 px-3 py-2">
-          <div className="flex items-center gap-2">
+        <section className="rounded-xl border border-zinc-800 bg-zinc-900/90 px-2.5 py-1.5 lg:px-3 lg:py-2">
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2">
             <div className="flex items-center gap-1.5 shrink-0">
               <Crosshair className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="text-xs font-semibold text-zinc-200">À Distância</span>
+              <span className="text-[11px] lg:text-xs font-semibold text-zinc-200">
+                À Distância
+              </span>
             </div>
 
             <select
               value={primaryRangedWeaponId ?? ''}
               onChange={(e) => onSelectPrimaryWeapon('ranged', e.target.value || null)}
               aria-label="Arma à Distância Principal"
-              className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
+              className="min-w-0 w-full flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-1 text-[11px] lg:text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
             >
-              <option value="">-- Selecionar arma à distância --</option>
+              <option value="">-- Nenhuma --</option>
               {rangedWeapons.map((w) => (
                 <option key={w.id} value={w.id}>
-                  {w.name} ({formatCurrency(w.cost)} • {w.weightKg} kg)
+                  {w.name} ({formatCurrency(w.cost)})
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-            {selectedRanged ? (
-              <>
-                <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-emerald-300">
-                  Dano: <strong>{selectedRanged.damage}</strong>
-                </span>
-                <span className="rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-300">
-                  Alc: {selectedRanged.range} | CdT: {selectedRanged.rof} ({selectedRanged.shots})
-                </span>
-                <span
-                  className={`rounded border px-1.5 py-0.5 ${
-                    characterST < selectedRanged.minST
-                      ? 'border-rose-500/50 bg-rose-500/10 text-rose-300 font-bold'
-                      : 'border-zinc-800 bg-zinc-950 text-emerald-300'
+          {selectedRanged ? (
+            <div className="mt-1.5 flex flex-wrap items-center gap-1 font-mono text-[9px] lg:text-[10px]">
+              <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-emerald-300">
+                <strong>{selectedRanged.damage}</strong>
+              </span>
+              <span className="hidden sm:inline rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-300">
+                Alc {selectedRanged.range} | CdT {selectedRanged.rof}
+              </span>
+              <span
+                className={`rounded border px-1.5 py-0.5 ${
+                  characterST < selectedRanged.minST
+                    ? 'border-rose-500/50 bg-rose-500/10 text-rose-300 font-bold'
+                    : 'border-zinc-800 bg-zinc-950 text-emerald-300'
+                }`}
+              >
+                ST {selectedRanged.minST}
+              </span>
+              <span className="rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-400">
+                {selectedRanged.weightKg.toFixed(1)}kg
+              </span>
+            </div>
+          ) : (
+            <div className="mt-1 hidden font-mono text-[10px] text-zinc-500 lg:block">
+              Slot rápido vazio — selecione acima para equipar automaticamente.
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* Mobile Sticky Search + Segmented Control + Horizontal Category Pills (< lg) */}
+      <div className="sticky top-[49px] z-20 -mx-3 space-y-2 border-b border-zinc-800/80 bg-zinc-950/95 px-3 py-2 backdrop-blur-md lg:hidden">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-2 h-3.5 w-3.5 text-zinc-500" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar colete, dosímetro, kit médico, munição..."
+            className="w-full rounded-lg border border-zinc-800 bg-zinc-900 py-1.5 pl-8 pr-3 text-xs text-zinc-100 placeholder-zinc-600 focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+
+        {/* Segmented Control: [ Loja NT 8 ] | [ Mochila (X) ] */}
+        <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 p-1">
+          <button
+            type="button"
+            onClick={() => setMobileView('store')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+              mobileView === 'store'
+                ? 'border border-emerald-500/40 bg-emerald-500/20 text-emerald-300'
+                : 'border border-transparent text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            Loja NT 8 ({storeItems.length})
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileView('backpack')}
+            className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+              mobileView === 'backpack'
+                ? 'border border-cyan-500/40 bg-cyan-500/20 text-cyan-200'
+                : 'border border-transparent text-zinc-400 hover:text-zinc-200'
+            } ${counterPulse ? 'ring-2 ring-emerald-400/70 bg-emerald-500/20 text-emerald-200' : ''}`}
+          >
+            <span>Mochila</span>
+            <span
+              className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                totalInventoryUnits > 0
+                  ? 'bg-emerald-500/25 text-emerald-300'
+                  : 'bg-zinc-800 text-zinc-400'
+              }`}
+            >
+              {totalInventoryUnits}
+            </span>
+          </button>
+        </div>
+
+        {mobileView === 'store' && (
+          <div className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
+            {STORE_CATEGORIES.map((cat) => {
+              const active = storeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setStoreCategory(cat)}
+                  className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                    active
+                      ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
+                      : 'border-zinc-800 bg-zinc-900 text-zinc-400'
                   }`}
                 >
-                  ST Mín: {selectedRanged.minST}
-                </span>
-                <span className="rounded border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 text-zinc-400">
-                  {selectedRanged.weightKg.toFixed(2)} kg
-                </span>
-              </>
-            ) : (
-              <span className="text-zinc-500">
-                Slot rápido vazio — selecione acima para equipar automaticamente.
-              </span>
-            )}
+                  {cat}
+                </button>
+              );
+            })}
           </div>
-        </section>
+        )}
       </div>
 
       {/* Store & Backpack Single-View Grid (Internal Scroll Only on Desktop) */}
       <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-12">
         {/* Left: Gamified Store Catalog */}
-        <section className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/95 p-3.5 lg:col-span-7 lg:min-h-0 lg:h-full">
-          <div className="shrink-0 mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <section
+          className={`flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/95 p-3.5 lg:col-span-7 lg:min-h-0 lg:h-full ${
+            mobileView === 'store' ? 'flex' : 'hidden lg:flex'
+          }`}
+        >
+          <div className="shrink-0 mb-2.5 hidden flex-wrap items-center justify-between gap-2 lg:flex">
             <div className="flex items-center gap-2">
               <ShoppingBag className="h-4 w-4 text-emerald-400" />
               <h2 className="text-sm font-semibold text-zinc-100">
@@ -416,7 +504,8 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
             </span>
           </div>
 
-          <div className="shrink-0 mb-2.5 space-y-2">
+          {/* Desktop Search & Category Pills */}
+          <div className="shrink-0 mb-2.5 hidden space-y-2 lg:block">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-2 h-3.5 w-3.5 text-zinc-500" />
               <input
@@ -449,7 +538,7 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
             </div>
           </div>
 
-          <div className="min-h-0 flex-1 max-h-[460px] lg:max-h-none space-y-2 overflow-y-auto pr-1">
+          <div className="space-y-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
             {storeItems.map((item) => {
               const ownedQty = inventoryQtyMap.get(`${item.source}:${item.id}`) ?? 0;
               const canAfford = derived.remainingMoney >= item.cost;
@@ -458,7 +547,7 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
               return (
                 <div
                   key={`${item.source}:${item.id}`}
-                  className={`flex items-center justify-between gap-3 rounded-lg border border-l-2 p-2.5 transition ${theme.accentBorder} ${
+                  className={`flex items-center justify-between gap-2.5 rounded-lg border border-l-2 p-2.5 transition ${theme.accentBorder} ${
                     ownedQty > 0
                       ? 'border-emerald-500/35 bg-emerald-950/10'
                       : 'border-zinc-800/80 bg-zinc-950/75 hover:border-zinc-700'
@@ -491,7 +580,7 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
                         {item.summary}
                       </p>
 
-                      <div className="mt-1 flex items-center gap-2.5 font-mono text-[11px]">
+                      <div className="mt-1 flex items-center gap-2 font-mono text-[11px]">
                         <span
                           className={`font-bold ${
                             canAfford ? 'text-emerald-400' : 'text-rose-400/75 opacity-80'
@@ -506,22 +595,57 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onBuyItem(item.source, item.id)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition duration-150 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-200 hover:shadow-[0_0_12px_rgba(16,185,129,0.35)] cursor-pointer"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Comprar</span>
-                  </button>
+                  {/* Direct Inline Control: + Comprar when 0, [ - ] qty [ + ] when >= 1 */}
+                  {ownedQty > 0 ? (
+                    <div className="flex shrink-0 items-center gap-1 rounded-lg border border-emerald-500/40 bg-zinc-900 p-1">
+                      <button
+                        type="button"
+                        onClick={() => onChangeQuantity(item.source, item.id, -1)}
+                        aria-label={`Remover uma unidade de ${item.name}`}
+                        className="flex h-6 w-6 items-center justify-center rounded bg-zinc-950 text-zinc-200 transition hover:bg-rose-500/20 hover:text-rose-300 cursor-pointer"
+                      >
+                        <Minus className="h-3 w-3" />
+                      </button>
+                      <span className="w-6 text-center font-mono text-xs font-bold text-emerald-300">
+                        {ownedQty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onChangeQuantity(item.source, item.id, 1)}
+                        aria-label={`Adicionar mais uma unidade de ${item.name}`}
+                        className="flex h-6 w-6 items-center justify-center rounded bg-zinc-950 text-emerald-300 transition hover:bg-emerald-500/20 cursor-pointer"
+                      >
+                        <Plus className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onBuyItem(item.source, item.id)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition duration-150 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-200 hover:shadow-[0_0_12px_rgba(16,185,129,0.35)] cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Comprar</span>
+                    </button>
+                  )}
                 </div>
               );
             })}
+
+            {storeItems.length === 0 && (
+              <div className="rounded-lg border border-dashed border-zinc-800 py-10 text-center text-xs text-zinc-500">
+                Nenhum item encontrado para o filtro atual.
+              </div>
+            )}
           </div>
         </section>
 
         {/* Right: Tactical Loadout Backpack */}
-        <section className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/95 p-3.5 lg:col-span-5 lg:min-h-0 lg:h-full">
+        <section
+          className={`flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/95 p-3.5 lg:col-span-5 lg:min-h-0 lg:h-full ${
+            mobileView === 'backpack' ? 'flex' : 'hidden lg:flex'
+          }`}
+        >
           <div className="shrink-0 mb-2.5 flex items-center justify-between border-b border-zinc-800 pb-2">
             <div className="flex items-center gap-2">
               <Backpack className="h-4 w-4 text-cyan-400" />
@@ -564,7 +688,6 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
                 }`}
                 style={{ width: `${loadProgressPct}%` }}
               />
-              {/* Threshold markers: Leve (2xBL) and Média (3xBL) */}
               <span
                 className="pointer-events-none absolute inset-y-0 w-0.5 bg-zinc-950/90"
                 style={{ left: `${lightMarkerPct}%` }}
@@ -612,7 +735,7 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
           )}
 
           {/* Active Equipment Slots / Inventory List */}
-          <div className="min-h-0 flex-1 max-h-[420px] lg:max-h-none space-y-2 overflow-y-auto pr-1">
+          <div className="space-y-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
             {inventory.map((inv) => {
               const def =
                 inv.source === 'weapon'

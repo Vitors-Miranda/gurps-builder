@@ -97,7 +97,7 @@ export const AttributesTab: React.FC<AttributesTabProps> = ({
     <div className="space-y-6">
       {/* Top Row: Tactical Diagram (Left) + Secondary Characteristics (Right) */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-5 xl:col-span-6">
+        <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-3 sm:p-5 xl:col-span-6">
           <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-3">
             <div className="flex items-center gap-2">
               <Activity className="h-5 w-5 text-cyan-400" />
