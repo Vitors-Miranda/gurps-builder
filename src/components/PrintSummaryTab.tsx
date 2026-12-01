@@ -96,7 +96,7 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
       </div>
 
       {/* Printable Character Sheet */}
-      <article className="print-sheet rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-6 print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
+      <article className="print-sheet rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-6 print:rounded-none print:border-0 print:bg-white print:p-[12mm] print:shadow-none">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-800 pb-4 print:border-zinc-300">
           <div className="flex min-w-0 items-center gap-4">
