@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ShieldAlert, Sparkles } from 'lucide-react';
-import { CAMPAIGN_CONFIG } from '../config/campaignConfig';
 import type { SelectedTrait, TraitDefinition } from '../types/gurps';
 import { TraitsPanel } from './TraitsPanel';
 
@@ -66,11 +65,10 @@ export const TraitsHubTab: React.FC<TraitsHubTabProps> = ({
         >
           <span className="flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-amber-400" />
-            <span>Desvantagens & Peculiaridades</span>
+            <span>Desvantagens</span>
           </span>
           <span className="font-mono text-[11px]">
-            {disadvantages.length} selec. • {disadvantagesCost} /{' '}
-            {CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS} pts
+            {disadvantages.length} selec. • {disadvantagesCost} 
           </span>
         </button>
       </div>

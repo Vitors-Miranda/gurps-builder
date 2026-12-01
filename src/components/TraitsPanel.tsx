@@ -174,7 +174,7 @@ export const TraitsPanel: React.FC<TraitsPanelProps> = ({
       )}
 
       {/* Mobile Sticky Search + Segmented Control + Horizontal Category Pills (< lg) */}
-      <div className="sticky top-[49px] z-20 -mx-3 space-y-2 border-b border-zinc-800/80 bg-zinc-950/95 px-3 py-2.5 backdrop-blur-md lg:hidden">
+      <div className="sticky top-[55px] z-20 -mx-3 space-y-2 border-b border-zinc-800/80 bg-zinc-950/95 px-3 py-2.5 backdrop-blur-md lg:hidden">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-500" />
           <input

@@ -413,7 +413,7 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
       </div>
 
       {/* Mobile Sticky Search + Segmented Control + Horizontal Category Pills (< lg) */}
-      <div className="sticky top-[49px] z-20 -mx-3 space-y-2 border-b border-zinc-800/80 bg-zinc-950/95 px-3 py-2 backdrop-blur-md lg:hidden">
+      <div className="sticky top-[55px] z-20 -mx-3 space-y-2 border-b border-zinc-800/80 bg-zinc-950/95 px-3 py-2 backdrop-blur-md lg:hidden">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-2 h-3.5 w-3.5 text-zinc-500" />
           <input
@@ -496,7 +496,7 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
             <div className="flex items-center gap-2">
               <ShoppingBag className="h-4 w-4 text-emerald-400" />
               <h2 className="text-sm font-semibold text-zinc-100">
-                Loja & Catálogo NT 8
+                Loja
               </h2>
             </div>
             <span className="font-mono text-[11px] text-zinc-400">
@@ -650,7 +650,7 @@ export const ArsenalInventoryTab: React.FC<ArsenalInventoryTabProps> = ({
             <div className="flex items-center gap-2">
               <Backpack className="h-4 w-4 text-cyan-400" />
               <h2 className="text-sm font-semibold text-zinc-100">
-                Mochila / Inventário Atual
+                Inventário Atual
               </h2>
             </div>
             <span className="font-mono text-[11px] text-zinc-400">
