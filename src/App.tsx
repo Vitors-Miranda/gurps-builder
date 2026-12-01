@@ -475,11 +475,13 @@ export function App() {
               inventory: sheet.inventory.reduce((acc, i) => acc + i.quantity, 0),
             }}
             onOpenSettingGuide={() => setIsSettingGuideOpen(true)}
+            onOpenAiGenerator={() => setIsAiModalOpen(true)}
+            onReset={handleReset}
           />
 
           {toast && (
             <div
-              className={`no-print fixed bottom-5 right-5 z-50 rounded-lg border px-4 py-2.5 text-xs font-medium shadow-xl backdrop-blur-md ${
+              className={`no-print fixed bottom-20 right-4 z-50 rounded-lg border px-4 py-2.5 text-xs font-medium shadow-xl backdrop-blur-md lg:bottom-5 lg:right-5 ${
                 toast.tone === 'err'
                   ? 'border-rose-500/50 bg-rose-950/90 text-rose-200'
                   : 'border-emerald-500/50 bg-zinc-900/95 text-emerald-300'
@@ -489,9 +491,9 @@ export function App() {
             </div>
           )}
 
-          <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8 print:max-w-none print:bg-white print:p-0">
-            {/* Clean Main Area Top Bar (Title + 1-line context + ONLY 2 Quick Actions) */}
-            <header className="no-print mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-3">
+          <div className="mx-auto max-w-6xl px-3 pt-3 pb-24 sm:px-6 lg:px-8 lg:py-4 print:max-w-none print:bg-white print:p-0">
+            {/* Clean Desktop Top Bar (hidden on mobile since Sticky Mobile Header handles actions) */}
+            <header className="no-print mb-4 hidden flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-3 lg:flex">
               <div className="min-w-0">
                 <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
                   {tabMeta.title}

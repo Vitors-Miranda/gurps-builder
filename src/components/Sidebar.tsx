@@ -6,23 +6,22 @@ import {
   BookOpen,
   FileText,
   LayoutDashboard,
-  Menu,
   Moon,
+  RotateCcw,
   Sparkles,
   User,
   UserCheck,
-  X,
 } from 'lucide-react';
 import { CAMPAIGN_CONFIG } from '../config/campaignConfig';
 import type { CharacterDerivedStats } from '../types/gurps';
 
 export type ActiveTab =
   | 'overview'
+  | 'identity'
   | 'attributes'
   | 'traits'
   | 'skills'
   | 'arsenal'
-  | 'identity'
   | 'summary';
 
 interface SidebarProps {
@@ -38,6 +37,8 @@ interface SidebarProps {
     inventory: number;
   };
   onOpenSettingGuide: () => void;
+  onOpenAiGenerator: () => void;
+  onReset: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -48,8 +49,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSelectTab,
   counts,
   onOpenSettingGuide,
+  onOpenAiGenerator,
+  onReset,
 }) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
 
   const cleanAvatar = avatarUrl.trim();
@@ -75,56 +77,65 @@ export const Sidebar: React.FC<SidebarProps> = ({
     )
   );
 
+  const traitsCount = counts.advantages + counts.disadvantages;
+
   const navItems: {
     id: ActiveTab;
     label: string;
+    mobileLabel: string;
     badge?: string;
+    mobileBadge?: number;
     icon: React.ReactNode;
   }[] = [
     {
       id: 'overview',
       label: 'Visão Geral',
+      mobileLabel: 'Geral',
       icon: <LayoutDashboard className="h-4 w-4" />,
     },
     {
       id: 'identity',
       label: 'Identidade & Lore',
+      mobileLabel: 'Identidade',
       icon: <UserCheck className="h-4 w-4" />,
     },
     {
       id: 'attributes',
       label: 'Atributos',
+      mobileLabel: 'Atributos',
       icon: <Activity className="h-4 w-4" />,
     },
     {
       id: 'traits',
       label: 'Vantagens & Desvantagens',
-      badge: `${counts.advantages + counts.disadvantages}`,
+      mobileLabel: 'Traços',
+      badge: `${traitsCount}`,
+      mobileBadge: traitsCount,
       icon: <Sparkles className="h-4 w-4" />,
     },
     {
       id: 'skills',
       label: 'Perícias',
+      mobileLabel: 'Perícias',
       badge: `${counts.skills}`,
+      mobileBadge: counts.skills,
       icon: <BookOpen className="h-4 w-4" />,
     },
     {
       id: 'arsenal',
       label: 'Arsenal & Inventário',
+      mobileLabel: 'Loja',
       badge: `${counts.inventory}`,
+      mobileBadge: counts.inventory,
       icon: <Backpack className="h-4 w-4" />,
     },
     {
       id: 'summary',
       label: 'Resumo / Exportar',
+      mobileLabel: 'Resumo',
       icon: <FileText className="h-4 w-4" />,
     },
   ];
-
-  const handleSelect = (tab: ActiveTab) => {
-    onSelectTab(tab);
-    setMobileOpen(false);
-  };
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-zinc-950/95 border-r border-zinc-800/90">
@@ -156,10 +167,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         <button
           type="button"
-          onClick={() => {
-            setMobileOpen(false);
-            onOpenSettingGuide();
-          }}
+          onClick={onOpenSettingGuide}
           className="flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs font-medium text-cyan-300 transition hover:border-cyan-500/40 hover:bg-cyan-500/10 cursor-pointer"
         >
           <Moon className="h-3.5 w-3.5 text-cyan-400" />
@@ -178,7 +186,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               key={item.id}
               type="button"
-              onClick={() => handleSelect(item.id)}
+              onClick={() => onSelectTab(item.id)}
               className={`group flex w-full items-center justify-between gap-2.5 rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition cursor-pointer ${
                 isActive
                   ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 shadow-sm shadow-emerald-950/30'
@@ -216,7 +224,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Bottom: Discreet Points & Disadvantages Progress */}
       <div className="border-t border-zinc-800/80 bg-zinc-900/40 p-4 space-y-3">
-        {/* Pontos Usados / Limite */}
         <div>
           <div className="mb-1 flex items-center justify-between text-[11px]">
             <span className="font-medium text-zinc-400">Pontos</span>
@@ -255,7 +262,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
 
-        {/* Desvantagens */}
         <div className="pt-1 border-t border-zinc-800/60">
           <div className="mb-1 flex items-center justify-between text-[11px]">
             <span className="font-medium text-zinc-400">Desvantagens</span>
@@ -287,62 +293,112 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      {/* Mobile Header Bar (< lg) */}
-      <div className="no-print sticky top-0 z-40 flex items-center justify-between border-b border-zinc-800 bg-zinc-950/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Abrir menu da ficha"
-            className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:border-zinc-700 cursor-pointer"
-          >
-            <Menu className="h-4 w-4" />
-          </button>
-          <div className="min-w-0">
-            <div className="truncate text-sm font-bold text-zinc-100">
-              {characterName.trim() || 'Operativo Sem Nome'}
-            </div>
-            <div className="font-mono text-[10px] text-emerald-400">
-              {derived.totalPointsSpent}/{CAMPAIGN_CONFIG.MAX_POINTS} pts • Desv{' '}
-              {derived.disadvantagesCost}/{CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS}
-            </div>
+      {/* Sticky Top Bar Mobile (< lg) */}
+      <header className="no-print sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-950/95 px-3 py-2 backdrop-blur-md lg:hidden">
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-xs font-bold text-zinc-100">
+            {characterName.trim() || 'Operativo Sem Nome'}
+          </div>
+          <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[10px]">
+            <span
+              className={`font-semibold ${
+                pointsNegative
+                  ? 'text-rose-400'
+                  : derived.remainingPoints === 0
+                    ? 'text-cyan-400'
+                    : 'text-emerald-400'
+              }`}
+            >
+              {derived.remainingPoints} / {CAMPAIGN_CONFIG.MAX_POINTS} pts
+            </span>
+            <span className="text-zinc-600">•</span>
+            <span
+              className={`font-semibold ${
+                disadvExceeded
+                  ? 'text-rose-400'
+                  : derived.disadvantagesCost < 0
+                    ? 'text-amber-400'
+                    : 'text-zinc-400'
+              }`}
+            >
+              Desv {derived.disadvantagesCost} / {CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS}
+            </span>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenSettingGuide}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1.5 text-[11px] font-medium text-cyan-300 cursor-pointer"
-        >
-          <Moon className="h-3.5 w-3.5" />
-          <span>Cenário</span>
-        </button>
-      </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onOpenSettingGuide}
+            title="Cenário do Jogo"
+            aria-label="Cenário do Jogo"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/35 bg-cyan-500/10 text-cyan-300 transition active:scale-95 cursor-pointer"
+          >
+            <Moon className="h-4 w-4" />
+          </button>
 
-      {/* Mobile Drawer Overlay */}
-      {mobileOpen && (
-        <div
-          className="no-print fixed inset-0 z-50 flex lg:hidden"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
-            onClick={() => setMobileOpen(false)}
-          />
-          <aside className="relative z-10 w-72 max-w-[85vw] h-full">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Fechar menu"
-              className="absolute right-3 top-3 z-20 rounded-md border border-zinc-800 bg-zinc-900 p-1 text-zinc-400 hover:text-zinc-100 cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            {sidebarContent}
-          </aside>
+          <button
+            type="button"
+            onClick={onOpenAiGenerator}
+            title="Gerar com I.A."
+            aria-label="Gerar com I.A."
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 transition active:scale-95 cursor-pointer"
+          >
+            <Sparkles className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onReset}
+            title="Nova Ficha"
+            aria-label="Nova Ficha"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 transition hover:text-rose-300 active:scale-95 cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
         </div>
-      )}
+      </header>
+
+      {/* Fixed Bottom Navigation Bar Mobile (< lg) */}
+      <nav
+        aria-label="Navegação inferior"
+        className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md lg:hidden"
+      >
+        <div className="flex items-center justify-between gap-1 overflow-x-auto px-2 py-1.5">
+          {navItems.map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectTab(item.id)}
+                className={`relative flex min-w-[54px] flex-1 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg px-2 py-1.5 text-[10px] font-medium transition cursor-pointer ${
+                  isActive
+                    ? 'bg-emerald-500/15 text-emerald-300'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                <span className={isActive ? 'text-emerald-400' : 'text-zinc-400'}>
+                  {item.icon}
+                </span>
+                <span className="whitespace-nowrap">{item.mobileLabel}</span>
+
+                {item.mobileBadge !== undefined && item.mobileBadge > 0 && (
+                  <span
+                    className={`absolute right-1.5 top-0.5 min-w-[15px] rounded-full px-1 text-center font-mono text-[9px] font-bold leading-tight ${
+                      isActive
+                        ? 'bg-emerald-500 text-zinc-950'
+                        : 'bg-zinc-800 text-cyan-300'
+                    }`}
+                  >
+                    {item.mobileBadge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       {/* Fixed Desktop Sidebar (lg+) */}
       <aside className="no-print hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-72">
