@@ -113,7 +113,7 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
 
             <div className="min-w-0">
               <div className="font-mono text-xs uppercase tracking-widest text-emerald-400 print:text-zinc-600">
-                GURPS 4ª Edição • Ficha de Personagem • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({CAMPAIGN_CONFIG.SPECIES})
+                LURPS • Ficha de Personagem • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({CAMPAIGN_CONFIG.SPECIES})
               </div>
               <h1 className="mt-1 text-2xl font-bold text-zinc-100 print:text-black">
                 {sheet.identity.characterName.trim() || 'Personagem Sem Nome'}

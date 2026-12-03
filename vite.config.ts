@@ -19,7 +19,8 @@ export default defineConfig({
       manifest: {
         name: 'LURPS • O Espreitar da Lua',
         short_name: 'LURPS',
-        description: 'Criador de Fichas GURPS 4E para o cenário O Espreitar da Lua',
+        description: 'Criador Tático de Fichas LURPS para o cenário O Espreitar da Lua',
+        lang: 'pt-BR',
         theme_color: '#09090b',
         background_color: '#09090b',
         display: 'standalone',

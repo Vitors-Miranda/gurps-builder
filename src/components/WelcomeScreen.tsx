@@ -29,7 +29,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300 md:gap-2 md:px-3.5 md:py-1 md:text-xs">
             <Shield className="h-3 w-3 shrink-0 md:h-3.5 md:w-3.5" />
             <span>
-              GURPS 4E • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({CAMPAIGN_CONFIG.SPECIES}) •{' '}
+              LURPS • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({CAMPAIGN_CONFIG.SPECIES}) •{' '}
               {CAMPAIGN_CONFIG.MAX_POINTS} PTS • {formatCurrency(CAMPAIGN_CONFIG.STARTING_MONEY)}
             </span>
           </div>

@@ -1,5 +1,5 @@
 /**
- * Configurações Globais do Cenário (GURPS 4ª Edição - NT 8)
+ * Configurações Globais do Cenário (LURPS - O Espreitar da Lua - NT 8)
  * Altere estas constantes para ajustar os limites da campanha.
  */
 
@@ -20,6 +20,6 @@ export const CAMPAIGN_CONFIG = {
   WEIGHT_UNIT: 'kg',
   SPECIES: 'Humano',
   LB_TO_KG: 0.453592,
-  STORAGE_KEY: 'gurps_4e_nt8_character_v1',
+  STORAGE_KEY: 'lurps_nt8_character_v1',
 } as const;
 

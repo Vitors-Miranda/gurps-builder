@@ -637,6 +637,456 @@
     "difficulty": "E",
     "default": "Per-4",
     "description": "Encontrar peças utilizáveis, remédios ou munição em escombros urbanos já vasculhados."
+  },
+  {
+    "id": "skl_armas_fogo_lmg",
+    "name": "Armas de Fogo (Metralhadora Leve)",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Fogo de supressão e controle de recuo em metralhadoras alimentadas por fita."
+  },
+  {
+    "id": "skl_armas_pesadas",
+    "name": "Armas Pesadas (Lança-Granadas)",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Operação de lançadores de granadas, sinalizadores pesados e armas antiveículo portáteis."
+  },
+  {
+    "id": "skl_artilharia_improvisada",
+    "name": "Artilharia (Morteiro / Lançador)",
+    "category": "Tática e Operações",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Cálculo de trajetória parabólica para disparos indiretos sobre barreiras e fortificações."
+  },
+  {
+    "id": "skl_boxe",
+    "name": "Boxe",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "Sem padrão",
+    "description": "Técnica esportiva e tática de socos rápidos, esquivas de tronco e jogo de pernas."
+  },
+  {
+    "id": "skl_bastao_longo",
+    "name": "Bastão Longo (Staff)",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Combate com canos longos, varas reforçadas e lanças improvisadas (+2 em Aparar)."
+  },
+  {
+    "id": "skl_machado_maca",
+    "name": "Machado / Maça",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Uso de machadinhas táticas, pés-de-cabra pesados, martelos e porretes."
+  },
+  {
+    "id": "skl_escudo",
+    "name": "Escudo (Balístico / Tático)",
+    "category": "Combate Corpo a Corpo",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Uso defensivo de escudos balísticos, portas improvisadas e cobertura móvel em invasões."
+  },
+  {
+    "id": "skl_recarga_rapida",
+    "name": "Manejo Tático / Recarga Rápida",
+    "category": "Combate à Distância",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Substituição ágil de carregadores e resolução imediata de panes sob fogo."
+  },
+  {
+    "id": "skl_fuga",
+    "name": "Fuga (Escapologia)",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "H",
+    "default": "DX-6",
+    "description": "Soltar-se de cordas, algemas, braçadeiras táticas e passar por frestas estreitas."
+  },
+  {
+    "id": "skl_parkour",
+    "name": "Salto / Parkour Urbano",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Transpor vãos entre lajes, muros e veículos abandonados em velocidade contínua."
+  },
+  {
+    "id": "skl_terreno_instavel",
+    "name": "Deslocamento em Escombros / Lama",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Manter velocidade e equilíbrio sobre entulhos soltos, vidro quebrado e lamaçal."
+  },
+  {
+    "id": "skl_montaria",
+    "name": "Montaria (Equinos)",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Cavalgar em trilhas rurais e áreas sem combustível sem perder o controle do animal."
+  },
+  {
+    "id": "skl_trato_animais",
+    "name": "Trato com Animais",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Acalmar, alimentar e cuidar de cães de guarda, cavalos e gado em fazendas."
+  },
+  {
+    "id": "skl_veterinaria",
+    "name": "Veterinária",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Tratar ferimentos e doenças em animais de carga, montaria e cães de expedição."
+  },
+  {
+    "id": "skl_conducao_pesados",
+    "name": "Condução (Caminhões & Blindados)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Dirigir caminhões de carga, ônibus reforçados e veículos pesados em comboios."
+  },
+  {
+    "id": "skl_pilotagem_nautica",
+    "name": "Pilotagem Náutica (Lanchas / Botes)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Navegar rios, represas e áreas alagadas com botes infláveis ou embarcações leves."
+  },
+  {
+    "id": "skl_pilotagem_drone",
+    "name": "Pilotagem Remota (Drones / VANTs)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "DX",
+    "difficulty": "A",
+    "default": "DX-5",
+    "description": "Controlar micro-drones de reconhecimento entre ruínas urbanas e ventos fortes."
+  },
+  {
+    "id": "skl_ciclismo",
+    "name": "Ciclismo",
+    "category": "Furtividade e Movimento",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Locomoção silenciosa e econômica sem combustível por estradas e trilhas rurais."
+  },
+  {
+    "id": "skl_eletronicos_sensores",
+    "name": "Op. Eletrônicos (Sensores & Radares)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Operar dosímetros avançados, câmeras térmicas, sonares e detectores de movimento."
+  },
+  {
+    "id": "skl_eletronicos_medicos",
+    "name": "Op. Eletrônicos (Equip. Médicos)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Usar desfibriladores, monitores de sinais vitais e scanners clínicos em Portos."
+  },
+  {
+    "id": "skl_eletricista",
+    "name": "Eletricista (Geradores & Painéis)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Instalar baterias solares, religar quadros elétricos em prédios e montar cercas energizadas."
+  },
+  {
+    "id": "skl_reparo_eletronicos",
+    "name": "Reparo de Eletrônicos",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Consertar rádios queimados, placas solares, lanternas e dispositivos danificados."
+  },
+  {
+    "id": "skl_armeiro",
+    "name": "Armeiro (Armas Portáteis)",
+    "category": "Tática e Operações",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Manutenção avançada, troca de canos, recarga de munição e modificação de armas."
+  },
+  {
+    "id": "skl_mecanica_pesada",
+    "name": "Mecânica (Geradores & Diesel)",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Manter geradores estacionários de abrigos, tratores agrícolas e caminhões pesados."
+  },
+  {
+    "id": "skl_soldagem",
+    "name": "Serralheria & Soldagem",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Reforçar portões metálicos, blindar veículos e forjar ferramentas a partir de sucata."
+  },
+  {
+    "id": "skl_carpintaria",
+    "name": "Carpintaria & Barricadas",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "E",
+    "default": "IQ-4",
+    "description": "Construir abrigos vedados contra luz lunar, janelas opacas e estruturas de acampamento."
+  },
+  {
+    "id": "skl_costura_trajes",
+    "name": "Costura & Reparo de Trajes",
+    "category": "Médica e Sobrevivência",
+    "attribute": "DX",
+    "difficulty": "E",
+    "default": "DX-4",
+    "description": "Remendar coletes, mochilas rasgadas, lonas opacas e vedar trajes anti-radiação."
+  },
+  {
+    "id": "skl_quimica",
+    "name": "Química",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Analisar água contaminada, sintetizar combustível, filtros químicos e reagentes."
+  },
+  {
+    "id": "skl_geologia",
+    "name": "Geologia / Extração de Cristais",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Identificar formações instáveis, túneis seguros e extrair Cristais Pálidos sem fraturá-los."
+  },
+  {
+    "id": "skl_cartografia",
+    "name": "Cartografia",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Desenhar mapas precisos de zonas anômalas, rotas seguras e galerias subterrâneas."
+  },
+  {
+    "id": "skl_fotografia",
+    "name": "Fotografia / Reconhecimento",
+    "category": "Investigação e Percepção",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Registrar evidências de anomalias, bases muradas e movimentação inimiga à distância."
+  },
+  {
+    "id": "skl_criptografia",
+    "name": "Criptografia",
+    "category": "Veículos e Tecnologia",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Codificar mensagens de rádio e decifrar transmissões interceptadas de facções."
+  },
+  {
+    "id": "skl_forense",
+    "name": "Perícia Forense",
+    "category": "Investigação e Percepção",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Examinar balística, hora da morte e vestígios biológicos em ataques de Cascas ou rivais."
+  },
+  {
+    "id": "skl_pesquisa",
+    "name": "Pesquisa (Arquivos & Dados)",
+    "category": "Investigação e Percepção",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Consultar catálogos dos Bibliotecários, registros físicos e discos rígidos recuperados."
+  },
+  {
+    "id": "skl_historia_precolapso",
+    "name": "História (Pré-Colapso 2020)",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Conhecer instalações estratégicas, hospitais, depósitos militares e infraestrutura antiga."
+  },
+  {
+    "id": "skl_teologia_cultos",
+    "name": "Teologia / Estudo de Cultos",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Compreender seitas lunares, dogmas dos Lunáticos e símbolos usados em rituais noturnos."
+  },
+  {
+    "id": "skl_protocolo_portos",
+    "name": "Direito & Protocolos de Portos",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Conhecer leis marciais da Nova Ordem, quarentenas e acordos entre facções."
+  },
+  {
+    "id": "skl_atuacao",
+    "name": "Atuação",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Sustentar identidades falsas, fingir submissão ou simular pânico em infiltrações."
+  },
+  {
+    "id": "skl_oratoria",
+    "name": "Oratória",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Discursar para comunidades rurais, convencer assembleias e acalmar multidões."
+  },
+  {
+    "id": "skl_barganha",
+    "name": "Barganha / Mediação",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Negociar trocas diretas, reduzir preços em escambo e quitar dívidas de favores."
+  },
+  {
+    "id": "skl_charme",
+    "name": "Charme / Sedução",
+    "category": "Social",
+    "attribute": "HT",
+    "difficulty": "A",
+    "default": "HT-3",
+    "description": "Usar carisma físico e empatia para conquistar confiança e extrair favores."
+  },
+  {
+    "id": "skl_adestramento",
+    "name": "Adestramento (Cães de Guarda)",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "IQ-6",
+    "description": "Treinar cães para farejar emboscadas, detectar intrusos à noite e obedecer sinais silenciosos."
+  },
+  {
+    "id": "skl_pesca",
+    "name": "Pesca & Coleta Aquática",
+    "category": "Médica e Sobrevivência",
+    "attribute": "Per",
+    "difficulty": "E",
+    "default": "Per-4",
+    "description": "Obter alimento seguro em rios e lagos com redes, anzóis improvisados ou armadilhas."
+  },
+  {
+    "id": "skl_culinaria",
+    "name": "Culinária de Campanha",
+    "category": "Médica e Sobrevivência",
+    "attribute": "IQ",
+    "difficulty": "A",
+    "default": "IQ-5",
+    "description": "Preparar conservas, desidratar carne e tornar rações escassas nutritivas sem fumaça."
+  },
+  {
+    "id": "skl_vigilia",
+    "name": "Prontidão / Sentinela",
+    "category": "Investigação e Percepção",
+    "attribute": "Per",
+    "difficulty": "A",
+    "default": "Per-5",
+    "description": "Manter atenção contínua durante turnos de guarda noturna e identificar movimentos sutis."
+  },
+  {
+    "id": "skl_controle_respiracao",
+    "name": "Controle da Respiração",
+    "category": "Furtividade e Movimento",
+    "attribute": "HT",
+    "difficulty": "H",
+    "default": "Sem padrão",
+    "description": "Prender o fôlego por mais tempo contra fumaça, esporos e estabilizar mira com rifle."
+  },
+  {
+    "id": "skl_meditacao",
+    "name": "Meditação (Foco Mental)",
+    "category": "Social",
+    "attribute": "Will",
+    "difficulty": "H",
+    "default": "Will-6",
+    "description": "Manter estabilidade mental contra terrores lunares, insônia e pressão psicológica."
+  },
+  {
+    "id": "skl_hipnose",
+    "name": "Hipnose / Sugestão",
+    "category": "Social",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "Sem padrão",
+    "description": "Acalmar sobreviventes em choque pós-traumático ou recuperar memórias bloqueadas."
+  },
+  {
+    "id": "skl_linguistica",
+    "name": "Linguística / Códigos Regionais",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "Sem padrão",
+    "description": "Decifrar gírias de saqueadores, códigos de rota dos Mercantes e idiomas estrangeiros."
+  },
+  {
+    "id": "skl_engenharia_estruturas",
+    "name": "Engenharia Civil / Estruturas",
+    "category": "Conhecimento e Ciência",
+    "attribute": "IQ",
+    "difficulty": "H",
+    "default": "Sem padrão",
+    "description": "Avaliar risco de desabamento em prédios em ruínas, pontes danificadas e túneis."
   }
 ]
 

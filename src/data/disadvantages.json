@@ -298,6 +298,106 @@
     "costPerLevel": 0,
     "maxLevels": 1,
     "description": "Fica mal-humorado e impaciente até tomar sua dose matinal de cafeína."
+  },
+  {
+    "id": "dis_selenofobia",
+    "name": "Selenofobia (Terror da Lua)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Pavor ao ficar ao ar livre sem cobertura; exige autocontrole (12-) quando a Lua está visível no céu."
+  },
+  {
+    "id": "dis_hemofobia",
+    "name": "Hemofobia (Medo de Sangue)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "-2 em testes diante de ferimentos graves abertos; exige autocontrole (12-) para agir em cenas sangrentas."
+  },
+  {
+    "id": "dis_veracidade",
+    "name": "Veracidade (Sincero Demais)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Sofre -5 em Lábia e tem extrema dificuldade para mentir ou disfarçar intenções em escambos."
+  },
+  {
+    "id": "dis_honestidade",
+    "name": "Honestidade",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Respeita pactos de não-agressão, leis dos Portos e palavra dada mesmo quando trapacear seria vantajoso."
+  },
+  {
+    "id": "dis_cleptomania",
+    "name": "Cleptomania",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Impulso recorrente de furtar pequenos objetos de acampamentos, depósitos ou aliados (autocontrole 12-)."
+  },
+  {
+    "id": "dis_altruismo",
+    "name": "Altruísmo / Caridoso",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Sente obrigação moral de dividir água, remédios e abrigo com sobreviventes necessitados (12-)."
+  },
+  {
+    "id": "dis_sede_sangue",
+    "name": "Sede de Sangue (Implacável)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Não faz prisioneiros e tende a executar saqueadores rendidos se falhar em autocontrole (12-)."
+  },
+  {
+    "id": "dis_audicao_ruim",
+    "name": "Audição Ruim",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "-4 em todos os testes de Audição para notar passos, disparos distantes ou aproximação de Cascas."
+  },
+  {
+    "id": "dis_asma_poeira",
+    "name": "Asma / Alergia a Poeira",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Crises respiratórias ao explorar ruínas empoeiradas ou fumaça sem máscara (-2 em HT/PF durante crises)."
+  },
+  {
+    "id": "dis_divida_mercantes",
+    "name": "Dívida de Favores (Mercantes)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Deve favores acumulados a uma caravana de Mercantes, que cobra escoltas ou entregas arriscadas."
   }
 ]
 

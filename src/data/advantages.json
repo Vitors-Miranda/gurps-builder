@@ -298,6 +298,106 @@
     "costPerLevel": 6,
     "maxLevels": 4,
     "description": "Domínio falado e escrito de um idioma estrangeiro (ex: Inglês, Espanhol, Mandarim) sem sotaque limitante."
+  },
+  {
+    "id": "adv_visao_periferica",
+    "name": "Visão Periférica",
+    "category": "Sensorial",
+    "costType": "fixed",
+    "baseCost": 15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Campo de visão ampliado; reduz penalidades contra ataques laterais e ajuda a evitar emboscadas em ruínas."
+  },
+  {
+    "id": "adv_visao_telescopica",
+    "name": "Visão Telescópica",
+    "category": "Sensorial",
+    "costType": "leveled",
+    "baseCost": 5,
+    "costPerLevel": 5,
+    "maxLevels": 4,
+    "description": "+1 por nível em testes de Visão à distância; funciona como ampliação óptica natural para vigília."
+  },
+  {
+    "id": "adv_sono_reduzido",
+    "name": "Sono Reduzido",
+    "category": "Física",
+    "costType": "leveled",
+    "baseCost": 2,
+    "costPerLevel": 2,
+    "maxLevels": 4,
+    "description": "Precisa de 1 hora a menos de sono por noite por nível, ideal para turnos de sentinela e expedições longas."
+  },
+  {
+    "id": "adv_estomago_ferro",
+    "name": "Estômago de Ferro",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+3 em HT para resistir a intoxicação alimentar, água impura e rações deterioradas de campo."
+  },
+  {
+    "id": "adv_tolerancia_radiacao",
+    "name": "Tolerância à Radiação Lunar",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": 10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+3 em testes de resistência contra radiação ambiental de Cristais Pálidos e zonas lunares moderadas."
+  },
+  {
+    "id": "adv_artifice",
+    "name": "Aptidão Técnica (Artífice)",
+    "category": "Mental",
+    "costType": "leveled",
+    "baseCost": 10,
+    "costPerLevel": 10,
+    "maxLevels": 2,
+    "description": "+1 por nível em Mecânica, Reparo de Eletrônicos, Armadilhas, Armeiro e Garimpo de peças."
+  },
+  {
+    "id": "adv_sangue_frio",
+    "name": "Sangue Frio (Impassível)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Mantém calma sob fogo cruzado e diante de Cascas Lunares (+2 em testes de Pânico e contra Intimidação)."
+  },
+  {
+    "id": "adv_reputacao_mercantes",
+    "name": "Reputação Positiva (Mercantes)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Conhecido nas rotas rurais como negociador confiável (+2 em Reação com Mercantes e independentes)."
+  },
+  {
+    "id": "adv_contato_bibliotecarios",
+    "name": "Contato (Bibliotecários)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Informante neutro (NH 12, disponível 9-) com acesso a mapas de ruínas, rotas seguras e registros."
+  },
+  {
+    "id": "adv_reflexos_piloto",
+    "name": "Reflexos de Piloto / Mãos Firmes",
+    "category": "Combate",
+    "costType": "fixed",
+    "baseCost": 5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "+1 em Condução (Automóvel/Motocicleta) e controle estável em fugas por estradas destruídas."
   }
 ]
 

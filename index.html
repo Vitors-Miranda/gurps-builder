@@ -3,13 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LURPS</title>
+    <title>LURPS • O Espreitar da Lua | Criador Tático de Fichas RPG</title>
+    <meta
+      name="description"
+      content="Crie, personalize e exporte fichas táticas de RPG para o cenário pós-apocalíptico O Espreitar da Lua (NT 8). Geração assistida por I.A., mais de 120 perícias, catálogo de sobrevivência, modo offline PWA e impressão em A4."
+    />
+    <meta
+      name="keywords"
+      content="LURPS, O Espreitar da Lua, criador de fichas RPG, ficha de personagem online, RPG tático, RPG pós-apocalíptico, gerador de ficha com IA, ficha RPG A4"
+    />
+    <meta name="author" content="LURPS • O Espreitar da Lua" />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="LURPS" />
+
+    <!-- Open Graph / Compartilhamento Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="LURPS • O Espreitar da Lua" />
+    <meta property="og:title" content="LURPS • O Espreitar da Lua | Criador Tático de Fichas RPG" />
+    <meta
+      property="og:description"
+      content="Monte fichas táticas completas para o cenário pós-apocalíptico O Espreitar da Lua (NT 8) com cálculo automático de pontos, perícias, carga, geração por I.A. e impressão A4."
+    />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta property="og:image:alt" content="Emblema lunar do sistema LURPS" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LURPS • O Espreitar da Lua | Criador Tático de Fichas RPG" />
+    <meta
+      name="twitter:description"
+      content="Criador tático de fichas RPG com cálculo automático de pontos, inventário de sobrevivência, geração assistida por I.A. e modo offline."
+    />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+
+    <!-- PWA & Mobile Native -->
     <meta name="theme-color" content="#09090b" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="LURPS" />
     <link rel="icon" type="image/png" href="/new-moon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Dados Estruturados (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "LURPS • O Espreitar da Lua",
+        "alternateName": "LURPS",
+        "description": "Criador tático de fichas de RPG para o cenário pós-apocalíptico O Espreitar da Lua (NT 8), com cálculo automático de atributos, perícias, carga, geração por inteligência artificial e exportação em PDF/JSON.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "inLanguage": "pt-BR",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        }
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,6 +73,16 @@
   </head>
   <body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
     <div id="root"></div>
+    <noscript>
+      <main style="padding: 24px; font-family: sans-serif; color: #f4f4f5; background: #09090b;">
+        <h1>LURPS • O Espreitar da Lua — Criador Tático de Fichas RPG</h1>
+        <p>
+          Aplicação web para criação de personagens do cenário O Espreitar da Lua (NT 8), com
+          cálculo automático de atributos, vantagens, desvantagens, perícias, equipamentos e
+          impressão em A4. Ative o JavaScript para utilizar o criador interativo.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

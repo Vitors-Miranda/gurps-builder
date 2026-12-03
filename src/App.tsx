@@ -355,7 +355,7 @@ export function App() {
   };
 
   const handleExportJson = () => {
-    const slug = (sheet.identity.characterName || 'personagem-gurps')
+    const slug = (sheet.identity.characterName || 'personagem-lurps')
       .toLowerCase()
       .replace(/[^a-z0-9]+/gi, '-')
       .replace(/^-|-$/g, '');
@@ -365,7 +365,7 @@ export function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${slug || 'ficha-gurps'}.json`;
+    link.download = `${slug || 'ficha-lurps'}.json`;
     link.click();
     URL.revokeObjectURL(url);
     showToast('Ficha exportada em JSON.');
