@@ -291,15 +291,7 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
                 </span>
               </div>
               <div className="relative">
-                <input
-                  type={showApiKey ? 'text' : 'password'}
-                  required
-                  disabled={isGenerating}
-                  value={manualApiKey}
-                  onChange={(e) => setManualApiKey(e.target.value)}
-                  placeholder="Cole sua chave AIza... do Google AI Studio"
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-900 py-1.5 pl-2.5 pr-9 font-mono text-xs text-zinc-100 placeholder-zinc-600 focus:border-emerald-500 focus:outline-none disabled:opacity-60"
-                />
+
                 <button
                   type="button"
                   onClick={() => setShowApiKey((prev) => !prev)}
