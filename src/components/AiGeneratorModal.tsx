@@ -278,36 +278,6 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
             />
           </div>
 
-          {/* Discreet API key field when VITE_GEMINI_API_KEY is not configured */}
-          {!envApiKey && (
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3">
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
-                  <KeyRound className="h-3.5 w-3.5 text-amber-400" />
-                  <span>Chave API Gemini</span>
-                </label>
-                <span className="text-[10px] text-zinc-500">
-                  Usada apenas no seu navegador
-                </span>
-              </div>
-              <div className="relative">
-
-                <button
-                  type="button"
-                  onClick={() => setShowApiKey((prev) => !prev)}
-                  aria-label={showApiKey ? 'Ocultar chave' : 'Mostrar chave'}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 cursor-pointer"
-                >
-                  {showApiKey ? (
-                    <EyeOff className="h-3.5 w-3.5" />
-                  ) : (
-                    <Eye className="h-3.5 w-3.5" />
-                  )}
-                </button>
-              </div>
-            </div>
-          )}
-
           {errorMsg && (
             <div className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-950/50 px-3 py-2.5 text-xs text-rose-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
