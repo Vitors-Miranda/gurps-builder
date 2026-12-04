@@ -2,11 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
-  Eye,
-  EyeOff,
   Gem,
   Info,
-  KeyRound,
   Loader2,
   Sparkles,
   User,
@@ -41,8 +38,7 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
   const [characterName, setCharacterName] = useState('');
   const [condition, setCondition] = useState<CharacterCondition>('Humano');
   const [conceptPrompt, setConceptPrompt] = useState('');
-  const [manualApiKey, setManualApiKey] = useState('');
-  const [showApiKey, setShowApiKey] = useState(false);
+  const [manualApiKey] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
