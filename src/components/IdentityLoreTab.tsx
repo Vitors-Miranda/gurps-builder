@@ -1,14 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   Camera,
   FileText,
   Gem,
   Link2,
+  Loader2,
   Sparkles,
   Trash2,
   User,
   UserCheck,
+  Wand2,
 } from 'lucide-react';
+import { generatePortraitWithPollinations } from '../services/pollinationsPortraitGenerator';
 import type { CharacterCondition, CharacterIdentity } from '../types/gurps';
 import {
   CHARACTER_CONDITIONS,
@@ -36,7 +40,13 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
 }) => {
   const avatarFileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const appearanceTextareaRef = useRef<HTMLTextAreaElement>(null);
   const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [isGeneratingPortrait, setIsGeneratingPortrait] = useState(false);
+  const [portraitFeedback, setPortraitFeedback] = useState<{
+    tone: 'warn' | 'err' | 'ok';
+    text: string;
+  } | null>(null);
   const [externalUrlInput, setExternalUrlInput] = useState(() =>
     avatarUrl && !avatarUrl.startsWith('data:') ? avatarUrl : ''
   );
@@ -105,8 +115,53 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
 
   const handleRemoveAvatar = () => {
     setAvatarError(null);
+    setPortraitFeedback(null);
     setExternalUrlInput('');
     onChangeAvatarUrl('');
+  };
+
+  const handleGenerateAiPortrait = async () => {
+    if (isGeneratingPortrait) return;
+
+    if (!identity.appearance.trim()) {
+      setPortraitFeedback({
+        tone: 'warn',
+        text: 'Preencha uma breve descrição em Aparência Física antes de gerar o retrato com I.A.',
+      });
+      appearanceTextareaRef.current?.focus();
+      return;
+    }
+
+    setAvatarError(null);
+    setPortraitFeedback(null);
+    setIsGeneratingPortrait(true);
+
+    try {
+      const compressedDataUrl = await generatePortraitWithPollinations(
+        {
+          gender: identity.gender,
+          age: identity.age,
+          appearance: identity.appearance,
+          condition: activeCondition,
+        },
+        canvasRef.current
+      );
+      onChangeAvatarUrl(compressedDataUrl);
+      setPortraitFeedback({
+        tone: 'ok',
+        text: 'Retrato gerado e salvo localmente na ficha!',
+      });
+    } catch (err) {
+      setPortraitFeedback({
+        tone: 'err',
+        text:
+          err instanceof Error
+            ? err.message
+            : 'Erro ao gerar o retrato com I.A. Tente novamente.',
+      });
+    } finally {
+      setIsGeneratingPortrait(false);
+    }
   };
 
   return (
@@ -230,14 +285,16 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
               alt={identity.characterName.trim() || 'Retrato do personagem'}
               condition={activeCondition}
               size="lg"
+              isLoading={isGeneratingPortrait}
             />
 
             <div className="flex w-full flex-1 flex-col gap-2">
               <div className="flex gap-2">
                 <button
                   type="button"
+                  disabled={isGeneratingPortrait}
                   onClick={() => avatarFileInputRef.current?.click()}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25 cursor-pointer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
                 >
                   <Camera className="h-3.5 w-3.5" />
                   <span>{avatarUrl ? 'Trocar Foto' : 'Carregar Foto'}</span>
@@ -246,10 +303,11 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
                 {avatarUrl && (
                   <button
                     type="button"
+                    disabled={isGeneratingPortrait}
                     onClick={handleRemoveAvatar}
                     title="Remover foto"
                     aria-label="Remover foto"
-                    className="inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-400 transition hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-300 cursor-pointer"
+                    className="inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-400 transition hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -372,16 +430,57 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
-            <label className="mb-2 block text-xs font-medium text-zinc-300">
-              Aparência Física
-            </label>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <label className="block text-xs font-medium text-zinc-300">
+                Aparência Física
+              </label>
+
+              <button
+                type="button"
+                disabled={isGeneratingPortrait}
+                onClick={handleGenerateAiPortrait}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/45 bg-gradient-to-r from-emerald-500/15 to-cyan-500/15 px-3 py-1 text-[11px] font-semibold text-cyan-200 shadow-sm transition hover:border-emerald-400/60 hover:from-emerald-500/25 hover:to-cyan-500/25 disabled:opacity-55 cursor-pointer disabled:cursor-not-allowed"
+              >
+                {isGeneratingPortrait ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-300" />
+                    <span className="animate-pulse">Gerando retrato...</span>
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="h-3.5 w-3.5 text-emerald-300" />
+                    <span>Gerar Retrato com I.A.</span>
+                  </>
+                )}
+              </button>
+            </div>
+
             <textarea
+              ref={appearanceTextareaRef}
               rows={7}
               value={identity.appearance}
-              onChange={(e) => onChangeIdentity('appearance', e.target.value)}
+              onChange={(e) => {
+                if (portraitFeedback?.tone === 'warn') setPortraitFeedback(null);
+                onChangeIdentity('appearance', e.target.value);
+              }}
               placeholder="Traços marcantes, vestimenta habitual, cicatrizes, formações cristalinas, porte físico..."
               className="w-full resize-y rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 focus:border-emerald-500 focus:outline-none"
             />
+
+            {portraitFeedback && (
+              <div
+                className={`mt-2 flex items-start gap-2 rounded-lg border px-3 py-2 text-xs ${
+                  portraitFeedback.tone === 'err'
+                    ? 'border-rose-500/40 bg-rose-950/40 text-rose-200'
+                    : portraitFeedback.tone === 'warn'
+                      ? 'border-amber-500/40 bg-amber-950/35 text-amber-200'
+                      : 'border-emerald-500/40 bg-emerald-950/35 text-emerald-200'
+                }`}
+              >
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <span>{portraitFeedback.text}</span>
+              </div>
+            )}
           </div>
 
           <div>

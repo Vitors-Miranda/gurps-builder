@@ -1,10 +1,44 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+function syncDevEnv(mode: string, root: string): void {
+  const env = loadEnv(mode, root, '');
+  const procEnv = (
+    globalThis as { process?: { env?: Record<string, string | undefined> } }
+  ).process?.env;
+  if (!procEnv) return;
+
+  for (const [key, value] of Object.entries(env)) {
+    if (value && (!procEnv[key] || key === 'HF_TOKEN' || key === 'VITE_HF_TOKEN')) {
+      procEnv[key] = value;
+    }
+  }
+}
+
+function portraitApiDevPlugin(): Plugin {
+  return {
+    name: 'lurps-portrait-api-dev',
+    configureServer(server) {
+      syncDevEnv(server.config.mode, server.config.root);
+
+      server.middlewares.use('/api/gerar-retrato', async (req, res, next) => {
+        try {
+          syncDevEnv(server.config.mode, server.config.root);
+          const mod = await server.ssrLoadModule('/api/gerar-retrato.js');
+          await mod.default(req, res);
+        } catch (error) {
+          next(error);
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    portraitApiDevPlugin(),
     react(),
     tailwindcss(),
     VitePWA({
