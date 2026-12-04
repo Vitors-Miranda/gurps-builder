@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Gem, Sparkles, User } from 'lucide-react';
+import { Gem, Loader2, Sparkles, User } from 'lucide-react';
 import type { CharacterCondition } from '../types/gurps';
 
 interface PortraitAvatarProps {
@@ -8,6 +8,7 @@ interface PortraitAvatarProps {
   condition: CharacterCondition;
   size: 'sm' | 'md' | 'lg' | 'print';
   activeHighlight?: boolean;
+  isLoading?: boolean;
   onImageError?: () => void;
 }
 
@@ -24,6 +25,7 @@ export const PortraitAvatar: React.FC<PortraitAvatarProps> = ({
   condition,
   size,
   activeHighlight = false,
+  isLoading = false,
   onImageError,
 }) => {
   const [failed, setFailed] = useState(false);
@@ -137,6 +139,16 @@ export const PortraitAvatar: React.FC<PortraitAvatarProps> = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-indigo-600/25 via-cyan-400/10 to-violet-500/25 shadow-[inset_0_0_18px_rgba(129,140,248,0.45)] print:hidden"
         />
+      )}
+
+      {/* AI Generation Loading Overlay */}
+      {isLoading && isLarge && (
+        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 bg-zinc-950/85 backdrop-blur-xs print:hidden">
+          <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
+          <span className="px-2 text-center font-mono text-[10px] font-semibold text-emerald-200 animate-pulse">
+            Gerando retrato...
+          </span>
+        </div>
       )}
 
       {/* Large / Print Corner Condition Badge */}
