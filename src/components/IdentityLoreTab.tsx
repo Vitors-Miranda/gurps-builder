@@ -2,12 +2,20 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Camera,
   FileText,
+  Gem,
   Link2,
+  Sparkles,
   Trash2,
   User,
   UserCheck,
 } from 'lucide-react';
-import type { CharacterIdentity } from '../types/gurps';
+import type { CharacterCondition, CharacterIdentity } from '../types/gurps';
+import {
+  CHARACTER_CONDITIONS,
+  CHARACTER_CONDITIONS_MAP,
+  normalizeCondition,
+} from '../utils/conditionConfig';
+import { PortraitAvatar } from './PortraitAvatar';
 
 const MAX_AVATAR_DIMENSION = 400;
 const AVATAR_JPEG_QUALITY = 0.8;
@@ -29,13 +37,14 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
   const avatarFileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [avatarError, setAvatarError] = useState<string | null>(null);
-  const [imageLoadFailed, setImageLoadFailed] = useState(false);
   const [externalUrlInput, setExternalUrlInput] = useState(() =>
     avatarUrl && !avatarUrl.startsWith('data:') ? avatarUrl : ''
   );
 
+  const activeCondition: CharacterCondition = normalizeCondition(identity.condition);
+  const activeConditionInfo = CHARACTER_CONDITIONS_MAP.get(activeCondition);
+
   useEffect(() => {
-    setImageLoadFailed(false);
     setExternalUrlInput(avatarUrl && !avatarUrl.startsWith('data:') ? avatarUrl : '');
   }, [avatarUrl]);
 
@@ -102,7 +111,100 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Card: Portrait + Basic Bio Fields */}
+      {/* Condition / Race Selector Card */}
+      <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-100">
+              Condição / Raça do Personagem
+            </h2>
+            <p className="text-xs text-zinc-400">
+              Define sua origem frente à cadeia lunar (Lua → Cristal → Radiação → Anomalia)
+            </p>
+          </div>
+          <span
+            className={`rounded-md border px-2.5 py-1 font-mono text-xs font-semibold ${
+              activeCondition === 'Casulo'
+                ? 'border-indigo-400/60 bg-indigo-500/15 text-indigo-200'
+                : activeCondition === 'Casca Lunar'
+                  ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-300'
+                  : 'border-zinc-700 bg-zinc-950 text-zinc-300'
+            }`}
+          >
+            {activeCondition}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {CHARACTER_CONDITIONS.map((opt) => {
+            const isSelected = activeCondition === opt.value;
+            const isCasca = opt.value === 'Casca Lunar';
+            const isCasulo = opt.value === 'Casulo';
+
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => onChangeIdentity('condition', opt.value)}
+                className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left transition cursor-pointer ${
+                  isSelected
+                    ? isCasulo
+                      ? 'border-indigo-400 bg-indigo-500/15 text-white ring-1 ring-indigo-400/50 shadow-[0_0_14px_rgba(99,102,241,0.25)]'
+                      : isCasca
+                        ? 'border-cyan-400 bg-cyan-500/15 text-white ring-1 ring-cyan-400/40 shadow-[0_0_14px_rgba(34,211,238,0.2)]'
+                        : 'border-emerald-500/60 bg-emerald-500/10 text-white ring-1 ring-emerald-500/30'
+                    : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {isCasulo ? (
+                    <Sparkles
+                      className={`h-4 w-4 shrink-0 ${
+                        isSelected ? 'text-violet-300' : 'text-zinc-500'
+                      }`}
+                    />
+                  ) : isCasca ? (
+                    <Gem
+                      className={`h-4 w-4 shrink-0 ${
+                        isSelected ? 'text-cyan-300' : 'text-zinc-500'
+                      }`}
+                    />
+                  ) : (
+                    <User
+                      className={`h-4 w-4 shrink-0 ${
+                        isSelected ? 'text-emerald-400' : 'text-zinc-500'
+                      }`}
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-bold">{opt.label}</div>
+                    <div className="truncate font-mono text-[10px] opacity-75">
+                      {opt.shortTag}
+                    </div>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {activeConditionInfo && (
+          <div
+            className={`mt-3 rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${
+              activeCondition === 'Casulo'
+                ? 'border-indigo-500/35 bg-indigo-950/25 text-indigo-100'
+                : activeCondition === 'Casca Lunar'
+                  ? 'border-cyan-500/35 bg-cyan-950/25 text-cyan-100'
+                  : 'border-zinc-800 bg-zinc-950/70 text-zinc-300'
+            }`}
+          >
+            <strong className="font-semibold">{activeConditionInfo.label}:</strong>{' '}
+            {activeConditionInfo.description}
+          </div>
+        )}
+      </section>
+
+      {/* Portrait + Basic Bio Fields */}
       <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
         <div className="mb-5 flex items-center gap-2 border-b border-zinc-800 pb-3">
           <UserCheck className="h-5 w-5 text-emerald-400" />
@@ -123,28 +225,12 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
             />
             <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
 
-            <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-lg border border-zinc-700/80 bg-zinc-950 shadow-inner">
-              <span className="pointer-events-none absolute left-1.5 top-1.5 z-10 h-2.5 w-2.5 border-l-2 border-t-2 border-emerald-500/70" />
-              <span className="pointer-events-none absolute right-1.5 top-1.5 z-10 h-2.5 w-2.5 border-r-2 border-t-2 border-emerald-500/70" />
-              <span className="pointer-events-none absolute bottom-1.5 left-1.5 z-10 h-2.5 w-2.5 border-b-2 border-l-2 border-emerald-500/70" />
-              <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 h-2.5 w-2.5 border-b-2 border-r-2 border-emerald-500/70" />
-
-              {avatarUrl && !imageLoadFailed ? (
-                <img
-                  src={avatarUrl}
-                  alt={identity.characterName.trim() || 'Retrato do personagem'}
-                  onError={() => setImageLoadFailed(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-zinc-600">
-                  <User className="h-11 w-11 stroke-[1.5]" />
-                  <span className="font-mono text-[10px] uppercase tracking-widest">
-                    {imageLoadFailed ? 'URL inválida' : 'Sem Retrato'}
-                  </span>
-                </div>
-              )}
-            </div>
+            <PortraitAvatar
+              avatarUrl={avatarUrl}
+              alt={identity.characterName.trim() || 'Retrato do personagem'}
+              condition={activeCondition}
+              size="lg"
+            />
 
             <div className="flex w-full flex-1 flex-col gap-2">
               <div className="flex gap-2">
@@ -275,7 +361,7 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
         </div>
       </section>
 
-      {/* Bottom Card: Wide Appearance & Lore Textareas */}
+      {/* Wide Appearance & Lore Textareas */}
       <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
         <div className="mb-5 flex items-center gap-2 border-b border-zinc-800 pb-3">
           <FileText className="h-5 w-5 text-cyan-400" />
@@ -293,7 +379,7 @@ export const IdentityLoreTab: React.FC<IdentityLoreTabProps> = ({
               rows={7}
               value={identity.appearance}
               onChange={(e) => onChangeIdentity('appearance', e.target.value)}
-              placeholder="Traços marcantes, vestimenta habitual, cicatrizes, porte físico, equipamentos visíveis..."
+              placeholder="Traços marcantes, vestimenta habitual, cicatrizes, formações cristalinas, porte físico..."
               className="w-full resize-y rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 focus:border-emerald-500 focus:outline-none"
             />
           </div>

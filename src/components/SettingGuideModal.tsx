@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   Compass,
   Eye,
+  Gem,
   MapPin,
   Moon,
+  Radio,
   Shield,
+  Sparkles,
+  User,
   Users,
   X,
 } from 'lucide-react';
@@ -143,6 +148,58 @@ export const SettingGuideModal: React.FC<SettingGuideModalProps> = ({
                 </p>
               </div>
 
+              {/* Visual Causal Chain Diagram: Lua -> Cristal -> Radiação -> Anomalia */}
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950/85 p-4">
+                <div className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Cadeia de Fenômenos Lunares
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-between">
+                  {[
+                    {
+                      label: SETTING_GUIDE.overview.causalChain[0] ?? 'Lua',
+                      sub: 'Olho / Fases',
+                      icon: <Moon className="h-4 w-4 text-zinc-200" />,
+                      boxClass: 'border-zinc-700 bg-zinc-900 text-zinc-100',
+                    },
+                    {
+                      label: SETTING_GUIDE.overview.causalChain[1] ?? 'Cristal',
+                      sub: 'Cristais Pálidos',
+                      icon: <Gem className="h-4 w-4 text-cyan-300" />,
+                      boxClass: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200',
+                    },
+                    {
+                      label: SETTING_GUIDE.overview.causalChain[2] ?? 'Radiação',
+                      sub: 'Energia Lunar',
+                      icon: <Radio className="h-4 w-4 text-amber-300" />,
+                      boxClass: 'border-amber-500/40 bg-amber-500/10 text-amber-200',
+                    },
+                    {
+                      label: SETTING_GUIDE.overview.causalChain[3] ?? 'Anomalia',
+                      sub: 'Distorção & Artefatos',
+                      icon: <AlertTriangle className="h-4 w-4 text-indigo-300" />,
+                      boxClass: 'border-indigo-500/45 bg-indigo-500/15 text-indigo-200',
+                    },
+                  ].map((step, idx, arr) => (
+                    <React.Fragment key={step.label}>
+                      <div
+                        className={`flex min-w-[115px] flex-1 items-center gap-2 rounded-lg border px-3 py-2 ${step.boxClass}`}
+                      >
+                        <span className="shrink-0">{step.icon}</span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold leading-tight">{step.label}</div>
+                          <div className="truncate font-mono text-[9px] opacity-80">
+                            {step.sub}
+                          </div>
+                        </div>
+                      </div>
+                      {idx < arr.length - 1 && (
+                        <ArrowRight className="hidden h-4 w-4 shrink-0 text-emerald-400 sm:block" />
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 gap-3">
                 {SETTING_GUIDE.overview.highlights.map((item) => (
                   <div
@@ -160,6 +217,58 @@ export const SettingGuideModal: React.FC<SettingGuideModalProps> = ({
                     </p>
                   </div>
                 ))}
+              </div>
+
+              {/* Official Conditions / Races */}
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4 space-y-3">
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Condições Existenciais dos Personagens
+                </div>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {SETTING_GUIDE.overview.conditions.map((cond) => {
+                    const isCasca = cond.name === 'Casca Lunar';
+                    const isCasulo = cond.name === 'Casulo';
+                    return (
+                      <div
+                        key={cond.id}
+                        className={`rounded-lg border p-3 ${
+                          isCasulo
+                            ? 'border-indigo-500/50 bg-indigo-500/10'
+                            : isCasca
+                              ? 'border-cyan-500/45 bg-cyan-500/10'
+                              : 'border-zinc-800 bg-zinc-900/70'
+                        }`}
+                      >
+                        <div className="mb-1.5 flex items-center justify-between gap-1.5">
+                          <span className="flex items-center gap-1.5 text-xs font-bold text-white">
+                            {isCasulo ? (
+                              <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
+                            ) : isCasca ? (
+                              <Gem className="h-3.5 w-3.5 text-cyan-300" />
+                            ) : (
+                              <User className="h-3.5 w-3.5 text-zinc-400" />
+                            )}
+                            <span>{cond.name}</span>
+                          </span>
+                          <span
+                            className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-semibold ${
+                              isCasulo
+                                ? 'border-indigo-400/40 bg-indigo-500/20 text-indigo-200'
+                                : isCasca
+                                  ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                                  : 'border-zinc-700 bg-zinc-800 text-zinc-300'
+                            }`}
+                          >
+                            {cond.badge}
+                          </span>
+                        </div>
+                        <p className="text-[11px] leading-relaxed text-zinc-300">
+                          {cond.description}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           )}

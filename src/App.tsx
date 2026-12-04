@@ -31,6 +31,7 @@ import {
   calculateDerivedStats,
   createInitialCharacterSheet,
 } from './utils/gurpsMath';
+import { normalizeCondition } from './utils/conditionConfig';
 
 const TAB_HEADER_META: Record<ActiveTab, { title: string; subtitle: string }> = {
   overview: {
@@ -69,7 +70,11 @@ function normalizeLoadedSheet(parsed: Partial<CharacterSheet>): CharacterSheet {
     ...fallback,
     ...parsed,
     avatarUrl: typeof parsed.avatarUrl === 'string' ? parsed.avatarUrl : '',
-    identity: { ...fallback.identity, ...(parsed.identity ?? {}) },
+    identity: {
+      ...fallback.identity,
+      ...(parsed.identity ?? {}),
+      condition: normalizeCondition(parsed.identity?.condition),
+    },
     attributes: { ...fallback.attributes, ...(parsed.attributes ?? {}) },
     secondaryAdjustments: {
       ...fallback.secondaryAdjustments,
@@ -464,6 +469,7 @@ export function App() {
 
           <Sidebar
             characterName={sheet.identity.characterName}
+            condition={normalizeCondition(sheet.identity.condition)}
             avatarUrl={sheet.avatarUrl ?? ''}
             derived={derived}
             activeTab={activeTab}

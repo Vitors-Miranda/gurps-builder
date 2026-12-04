@@ -2,8 +2,14 @@ import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
+  Eye,
+  EyeOff,
+  Gem,
+  Info,
+  KeyRound,
   Loader2,
   Sparkles,
+  User,
   X,
 } from 'lucide-react';
 import { CAMPAIGN_CONFIG } from '../config/campaignConfig';
@@ -11,7 +17,8 @@ import {
   generateCharacterWithGemini,
   MAX_AI_PROMPT_LENGTH,
 } from '../services/geminiCharacterGenerator';
-import type { CharacterSheet } from '../types/gurps';
+import type { CharacterCondition, CharacterSheet } from '../types/gurps';
+import { CHARACTER_CONDITIONS } from '../utils/conditionConfig';
 
 interface AiGeneratorModalProps {
   isOpen: boolean;
@@ -28,9 +35,14 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
   initialPlayerName = '',
   backLabel = 'Voltar',
 }) => {
+  const envApiKey = (import.meta.env.VITE_GEMINI_API_KEY ?? '').trim();
+
   const [playerName, setPlayerName] = useState(initialPlayerName);
   const [characterName, setCharacterName] = useState('');
+  const [condition, setCondition] = useState<CharacterCondition>('Humano');
   const [conceptPrompt, setConceptPrompt] = useState('');
+  const [manualApiKey, setManualApiKey] = useState('');
+  const [showApiKey, setShowApiKey] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -43,6 +55,7 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
 
   if (!isOpen) return null;
 
+  const activeApiKey = envApiKey || manualApiKey.trim();
   const trimmedLength = conceptPrompt.trim().length;
   const isOverLimit = trimmedLength > MAX_AI_PROMPT_LENGTH;
 
@@ -57,7 +70,9 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
       const generatedSheet = await generateCharacterWithGemini({
         playerName,
         characterName,
+        condition,
         prompt: conceptPrompt,
+        apiKey: activeApiKey,
       });
       onGenerated(generatedSheet);
     } catch (err) {
@@ -78,9 +93,9 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
       aria-modal="true"
       aria-labelledby="ai-generator-title"
     >
-      <div className="relative w-full max-w-2xl rounded-2xl border border-emerald-500/30 bg-zinc-900 p-6 shadow-2xl shadow-black/70 sm:p-7">
+      <div className="relative my-auto w-full max-w-2xl rounded-2xl border border-emerald-500/30 bg-zinc-900 p-5 shadow-2xl shadow-black/70 sm:p-7">
         {/* Top bar */}
-        <div className="mb-5 flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
+        <div className="mb-4 flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-400">
               <Sparkles className="h-5 w-5" />
@@ -90,7 +105,7 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
                 Criação Rápida (Assistida por I.A.)
               </h2>
               <p className="text-xs text-zinc-400">
-                Gemini 3.8 Flash • Humanos NT {CAMPAIGN_CONFIG.TECH_LEVEL} • Máx.{' '}
+                Gemini 3.8 Flash • NT {CAMPAIGN_CONFIG.TECH_LEVEL} • Máx.{' '}
                 {CAMPAIGN_CONFIG.MAX_POINTS} pts e R$ {CAMPAIGN_CONFIG.STARTING_MONEY}
               </p>
             </div>
@@ -108,6 +123,104 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Condition / Race 3-Option Selector + Explanatory Guide */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-medium text-zinc-300">
+                Condição / Origem do Personagem
+              </label>
+              <span className="font-mono text-[10px] text-zinc-500">
+                Lua → Cristal → Radiação → Anomalia
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {CHARACTER_CONDITIONS.map((opt) => {
+                const isSelected = condition === opt.value;
+                const isCasca = opt.value === 'Casca Lunar';
+                const isCasulo = opt.value === 'Casulo';
+
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    disabled={isGenerating}
+                    onClick={() => setCondition(opt.value)}
+                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left transition cursor-pointer disabled:opacity-60 ${
+                      isSelected
+                        ? isCasulo
+                          ? 'border-indigo-400 bg-indigo-500/15 text-white ring-1 ring-indigo-400/50'
+                          : isCasca
+                            ? 'border-cyan-400 bg-cyan-500/15 text-white ring-1 ring-cyan-400/40'
+                            : 'border-emerald-500/60 bg-emerald-500/15 text-white ring-1 ring-emerald-500/30'
+                        : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                    }`}
+                  >
+                    {isCasulo ? (
+                      <Sparkles
+                        className={`h-4 w-4 shrink-0 ${
+                          isSelected ? 'text-violet-300' : 'text-zinc-500'
+                        }`}
+                      />
+                    ) : isCasca ? (
+                      <Gem
+                        className={`h-4 w-4 shrink-0 ${
+                          isSelected ? 'text-cyan-300' : 'text-zinc-500'
+                        }`}
+                      />
+                    ) : (
+                      <User
+                        className={`h-4 w-4 shrink-0 ${
+                          isSelected ? 'text-emerald-400' : 'text-zinc-500'
+                        }`}
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-bold">{opt.label}</div>
+                      <div className="truncate font-mono text-[9px] opacity-75">
+                        {opt.shortTag}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Guide Card Explaining All 3 Conditions */}
+            <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                <Info className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Significado das Condições</span>
+              </div>
+              <div className="space-y-1 text-[11px] leading-snug">
+                {CHARACTER_CONDITIONS.map((opt) => {
+                  const active = condition === opt.value;
+                  return (
+                    <div
+                      key={opt.value}
+                      className={active ? 'text-zinc-100' : 'text-zinc-500'}
+                    >
+                      <strong
+                        className={
+                          active
+                            ? opt.value === 'Casulo'
+                              ? 'text-indigo-300'
+                              : opt.value === 'Casca Lunar'
+                                ? 'text-cyan-300'
+                                : 'text-emerald-300'
+                            : 'text-zinc-400'
+                        }
+                      >
+                        {opt.label}:
+                      </strong>{' '}
+                      {opt.description}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
@@ -154,7 +267,7 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
               </span>
             </div>
             <textarea
-              rows={5}
+              rows={4}
               required
               maxLength={MAX_AI_PROMPT_LENGTH}
               disabled={isGenerating}
@@ -164,6 +277,44 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
               className="w-full resize-y rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 focus:border-emerald-500 focus:outline-none disabled:opacity-60"
             />
           </div>
+
+          {/* Discreet API key field when VITE_GEMINI_API_KEY is not configured */}
+          {!envApiKey && (
+            <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3">
+              <div className="mb-1.5 flex items-center justify-between gap-2">
+                <label className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
+                  <KeyRound className="h-3.5 w-3.5 text-amber-400" />
+                  <span>Chave API Gemini</span>
+                </label>
+                <span className="text-[10px] text-zinc-500">
+                  Usada apenas no seu navegador
+                </span>
+              </div>
+              <div className="relative">
+                <input
+                  type={showApiKey ? 'text' : 'password'}
+                  required
+                  disabled={isGenerating}
+                  value={manualApiKey}
+                  onChange={(e) => setManualApiKey(e.target.value)}
+                  placeholder="Cole sua chave AIza... do Google AI Studio"
+                  className="w-full rounded-md border border-zinc-800 bg-zinc-900 py-1.5 pl-2.5 pr-9 font-mono text-xs text-zinc-100 placeholder-zinc-600 focus:border-emerald-500 focus:outline-none disabled:opacity-60"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowApiKey((prev) => !prev)}
+                  aria-label={showApiKey ? 'Ocultar chave' : 'Mostrar chave'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 cursor-pointer"
+                >
+                  {showApiKey ? (
+                    <EyeOff className="h-3.5 w-3.5" />
+                  ) : (
+                    <Eye className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
 
           {errorMsg && (
             <div className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-950/50 px-3 py-2.5 text-xs text-rose-200">
@@ -185,7 +336,7 @@ export const AiGeneratorModal: React.FC<AiGeneratorModalProps> = ({
 
             <button
               type="submit"
-              disabled={isGenerating || !trimmedLength || isOverLimit}
+              disabled={isGenerating || !trimmedLength || isOverLimit || !activeApiKey}
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-5 py-2.5 text-xs font-semibold text-emerald-200 shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-500/30 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
             >
               {isGenerating ? (

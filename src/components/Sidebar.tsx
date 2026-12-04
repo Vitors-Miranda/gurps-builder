@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -9,11 +9,11 @@ import {
   Moon,
   RotateCcw,
   Sparkles,
-  User,
   UserCheck,
 } from 'lucide-react';
 import { CAMPAIGN_CONFIG } from '../config/campaignConfig';
-import type { CharacterDerivedStats } from '../types/gurps';
+import type { CharacterCondition, CharacterDerivedStats } from '../types/gurps';
+import { PortraitAvatar } from './PortraitAvatar';
 
 export type ActiveTab =
   | 'overview'
@@ -26,6 +26,7 @@ export type ActiveTab =
 
 interface SidebarProps {
   characterName: string;
+  condition: CharacterCondition;
   avatarUrl: string;
   derived: CharacterDerivedStats;
   activeTab: ActiveTab;
@@ -43,6 +44,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({
   characterName,
+  condition,
   avatarUrl,
   derived,
   activeTab,
@@ -52,13 +54,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenAiGenerator,
   onReset,
 }) => {
-  const [avatarFailed, setAvatarFailed] = useState(false);
-
-  const cleanAvatar = avatarUrl.trim();
-  useEffect(() => {
-    setAvatarFailed(false);
-  }, [cleanAvatar]);
-
   const pointsNegative = derived.remainingPoints < 0;
   const disadvExceeded = derived.disadvantageLimitExceeded;
 
@@ -152,25 +147,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Top: Character Mini-Card + Setting Guide trigger */}
       <div className="p-4 border-b border-zinc-800/80 space-y-3">
         <div className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/90 p-2.5">
-          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-zinc-700/80 bg-zinc-950 flex items-center justify-center">
-            {cleanAvatar && !avatarFailed ? (
-              <img
-                src={cleanAvatar}
-                alt={characterName.trim() || 'Retrato do personagem'}
-                onError={() => setAvatarFailed(true)}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <User className="h-6 w-6 text-zinc-600" />
-            )}
-          </div>
+          <PortraitAvatar
+            avatarUrl={avatarUrl}
+            alt={characterName.trim() || 'Retrato do personagem'}
+            condition={condition}
+            size="md"
+          />
 
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-bold text-zinc-100">
               {characterName.trim() || 'Operativo Sem Nome'}
             </div>
-            <div className="mt-0.5 font-mono text-[11px] font-medium text-emerald-400">
-              NT {CAMPAIGN_CONFIG.TECH_LEVEL} • {CAMPAIGN_CONFIG.SPECIES}
+            <div
+              className={`mt-0.5 font-mono text-[11px] font-medium ${
+                condition === 'Casulo'
+                  ? 'text-indigo-300'
+                  : condition === 'Casca Lunar'
+                    ? 'text-cyan-300'
+                    : 'text-emerald-400'
+              }`}
+            >
+              NT {CAMPAIGN_CONFIG.TECH_LEVEL} • {condition}
             </div>
           </div>
         </div>
@@ -314,28 +311,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             aria-label="Abrir perfil em Identidade e Lore"
             className="flex min-w-0 flex-1 items-center gap-2 rounded-lg text-left transition active:opacity-85 cursor-pointer"
           >
-            <span
-              className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-zinc-900 transition ${
-                activeTab === 'identity'
-                  ? 'border-emerald-500 ring-1 ring-emerald-500/40'
-                  : 'border-zinc-700/80'
-              }`}
-            >
-              {cleanAvatar && !avatarFailed ? (
-                <img
-                  src={cleanAvatar}
-                  alt={characterName.trim() || 'Retrato do personagem'}
-                  onError={() => setAvatarFailed(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <User
-                  className={`h-4 w-4 ${
-                    activeTab === 'identity' ? 'text-emerald-400' : 'text-zinc-400'
-                  }`}
-                />
-              )}
-            </span>
+            <PortraitAvatar
+              avatarUrl={avatarUrl}
+              alt={characterName.trim() || 'Retrato do personagem'}
+              condition={condition}
+              size="sm"
+              activeHighlight={activeTab === 'identity'}
+            />
 
             <span className="min-w-0 flex-1">
               <span

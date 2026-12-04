@@ -8,6 +8,8 @@ import {
   calculateTraitCost,
   formatCurrency,
 } from '../utils/gurpsMath';
+import { normalizeCondition } from '../utils/conditionConfig';
+import { PortraitAvatar } from './PortraitAvatar';
 
 interface PrintSummaryTabProps {
   sheet: CharacterSheet;
@@ -35,6 +37,7 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
     ? CATALOGS.weaponsMap.get(sheet.primaryRangedWeaponId)
     : undefined;
   const avatarSrc = sheet.avatarUrl?.trim() ?? '';
+  const condition = normalizeCondition(sheet.identity.condition);
   const [avatarLoadFailed, setAvatarLoadFailed] = useState(false);
 
   useEffect(() => {
@@ -101,19 +104,18 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-800 pb-4 print:border-zinc-300">
           <div className="flex min-w-0 items-center gap-4">
             {avatarSrc && !avatarLoadFailed && (
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 print:rounded print:border-zinc-400 print:bg-white">
-                <img
-                  src={avatarSrc}
-                  alt={sheet.identity.characterName.trim() || 'Retrato do personagem'}
-                  onError={() => setAvatarLoadFailed(true)}
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              <PortraitAvatar
+                avatarUrl={avatarSrc}
+                alt={sheet.identity.characterName.trim() || 'Retrato do personagem'}
+                condition={condition}
+                size="print"
+                onImageError={() => setAvatarLoadFailed(true)}
+              />
             )}
 
             <div className="min-w-0">
               <div className="font-mono text-xs uppercase tracking-widest text-emerald-400 print:text-zinc-600">
-                LURPS • Ficha de Personagem • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({CAMPAIGN_CONFIG.SPECIES})
+                LURPS • Ficha de Personagem • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({condition.toUpperCase()})
               </div>
               <h1 className="mt-1 text-2xl font-bold text-zinc-100 print:text-black">
                 {sheet.identity.characterName.trim() || 'Personagem Sem Nome'}

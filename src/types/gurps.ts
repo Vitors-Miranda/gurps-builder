@@ -84,9 +84,12 @@ export interface InventoryItem {
   equipped: boolean;
 }
 
+export type CharacterCondition = 'Humano' | 'Casca Lunar' | 'Casulo';
+
 export interface CharacterIdentity {
   playerName: string;
   characterName: string;
+  condition?: CharacterCondition;
   gender: string;
   age: string;
   heightCm: string;
@@ -209,13 +212,22 @@ export interface SettingEnvironment {
   description: string;
 }
 
+export interface SettingConditionInfo {
+  id: string;
+  name: CharacterCondition;
+  badge: string;
+  description: string;
+}
+
 export interface SettingGuideData {
   title: string;
   subtitle: string;
   year: string;
   overview: {
     summary: string;
+    causalChain: string[];
     highlights: SettingOverviewHighlight[];
+    conditions: SettingConditionInfo[];
   };
   factions: SettingFaction[];
   environments: SettingEnvironment[];

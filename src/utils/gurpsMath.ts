@@ -382,6 +382,7 @@ export function createInitialCharacterSheet(): CharacterSheet {
     identity: {
       playerName: '',
       characterName: 'Novo Operativo',
+      condition: 'Humano',
       gender: '',
       age: '',
       heightCm: '',
