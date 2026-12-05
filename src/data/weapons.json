@@ -12,7 +12,7 @@
     "shots": null,
     "minST": 6,
     "bulk": null,
-    "cost": 60,
+    "cost": 30,
     "weightKg": 0.25,
     "notes": "Usa perícia Briga ou Boxe. Ocultável no bolso."
   },
@@ -29,7 +29,7 @@
     "shots": null,
     "minST": 5,
     "bulk": null,
-    "cost": 90,
+    "cost": 45,
     "weightKg": 0.2,
     "notes": "Lâmina de 9 cm com trava de segurança e clipe de bolso."
   },
@@ -46,7 +46,7 @@
     "shots": null,
     "minST": 6,
     "bulk": null,
-    "cost": 150,
+    "cost": 75,
     "weightKg": 0.45,
     "notes": "Pode ser arremessada (Alcance ST×0,8/ST×1,5). Inclui bainha."
   },
@@ -63,7 +63,7 @@
     "shots": null,
     "minST": 6,
     "bulk": null,
-    "cost": 180,
+    "cost": 90,
     "weightKg": 0.35,
     "notes": "Excelente penetração contra coletes leves; perícia Faca."
   },
@@ -80,7 +80,7 @@
     "shots": null,
     "minST": 7,
     "bulk": null,
-    "cost": 160,
+    "cost": 80,
     "weightKg": 0.65,
     "notes": "Compacto fechado (20 cm), estende para 52 cm. Perícia Espada Curta/Bastão."
   },
@@ -97,7 +97,7 @@
     "shots": null,
     "minST": 8,
     "bulk": null,
-    "cost": 220,
+    "cost": 110,
     "weightKg": 0.8,
     "notes": "Bônus de +1 ao Aparar graças à empunhadura lateral."
   },
@@ -114,7 +114,7 @@
     "shots": null,
     "minST": 8,
     "bulk": null,
-    "cost": 140,
+    "cost": 70,
     "weightKg": 0.9,
     "notes": "Útil para abrir trilhas e combate. Perícia Espada Curta."
   },
@@ -131,8 +131,8 @@
     "shots": null,
     "minST": 10,
     "bulk": null,
-    "cost": 150,
-    "weightKg": 1.0,
+    "cost": 75,
+    "weightKg": 1,
     "notes": "Uso com duas mãos; perícia Bastão de Duas Mãos ou Briga (-2)."
   },
   {
@@ -148,7 +148,7 @@
     "shots": null,
     "minST": 10,
     "bulk": null,
-    "cost": 110,
+    "cost": 55,
     "weightKg": 1.5,
     "notes": "+2 em testes de ST para forçar portas e caixotes; desbalanceada (0U)."
   },
@@ -165,7 +165,7 @@
     "shots": null,
     "minST": 11,
     "bulk": null,
-    "cost": 320,
+    "cost": 160,
     "weightKg": 1.4,
     "notes": "Pode quebrar fechaduras e portas; perícia Machado/Maça."
   },
@@ -182,7 +182,7 @@
     "shots": "10(3)",
     "minST": 5,
     "bulk": -1,
-    "cost": 80,
+    "cost": 40,
     "weightKg": 0.15,
     "notes": "Não letal; ignora armadura flexível sem máscara de gás."
   },
@@ -199,7 +199,7 @@
     "shots": "1(3)",
     "minST": 6,
     "bulk": -2,
-    "cost": 450,
+    "cost": 225,
     "weightKg": 0.35,
     "notes": "Dispara dardos eletrificados; reduz RD de coletes leves pela metade."
   },
@@ -216,7 +216,7 @@
     "shots": "6(3i)",
     "minST": 8,
     "bulk": -2,
-    "cost": 1100,
+    "cost": 550,
     "weightKg": 0.85,
     "notes": "Confiável, nunca engasga. Cano de 4 polegadas."
   },
@@ -233,7 +233,7 @@
     "shots": "6(3i)",
     "minST": 10,
     "bulk": -2,
-    "cost": 1650,
+    "cost": 825,
     "weightKg": 1.25,
     "notes": "Alto poder de parada; recuo forte."
   },
@@ -250,7 +250,7 @@
     "shots": "12+1(3)",
     "minST": 7,
     "bulk": -1,
-    "cost": 1350,
+    "cost": 675,
     "weightKg": 0.65,
     "notes": "Fácil ocultação (-1 Bulk); ideal para porte velado."
   },
@@ -267,7 +267,7 @@
     "shots": "15+1(3)",
     "minST": 9,
     "bulk": -2,
-    "cost": 1800,
+    "cost": 900,
     "weightKg": 1.05,
     "notes": "Pistola tática padrão NT 8 com trilho para lanterna/mira."
   },
@@ -284,7 +284,7 @@
     "shots": "13+1(3)",
     "minST": 9,
     "bulk": -2,
-    "cost": 1950,
+    "cost": 975,
     "weightKg": 1.1,
     "notes": "Calibre policial com maior trauma (pi+ = x1.5 dano)."
   },
@@ -301,7 +301,7 @@
     "shots": "8+1(3)",
     "minST": 10,
     "bulk": -2,
-    "cost": 2150,
+    "cost": 1075,
     "weightKg": 1.15,
     "notes": "Clássica e letal à curta distância (pi+)."
   },
@@ -318,7 +318,7 @@
     "shots": "30+1(3)",
     "minST": 9,
     "bulk": -4,
-    "cost": 3200,
+    "cost": 1600,
     "weightKg": 2.9,
     "notes": "Permite rajadas curtas ou tiro automático; requer coronha."
   },
@@ -335,7 +335,7 @@
     "shots": "7+1(2i)",
     "minST": 10,
     "bulk": -5,
-    "cost": 2400,
+    "cost": 1200,
     "weightKg": 3.4,
     "notes": "Dispara chumbo grosso (9 projéteis) ou balote sólido (5d pi++)."
   },
@@ -352,7 +352,7 @@
     "shots": "4+1(2i)",
     "minST": 11,
     "bulk": -3,
-    "cost": 1900,
+    "cost": 950,
     "weightKg": 2.6,
     "notes": "Compacta para combate em ambientes fechados (CQB)."
   },
@@ -369,7 +369,7 @@
     "shots": "30+1(3)",
     "minST": 9,
     "bulk": -4,
-    "cost": 3600,
+    "cost": 1800,
     "weightKg": 3.2,
     "notes": "Alta velocidade e precisão; perfura coletes leves."
   },
@@ -386,7 +386,7 @@
     "shots": "30+1(3)",
     "minST": 10,
     "bulk": -5,
-    "cost": 4100,
+    "cost": 2050,
     "weightKg": 4.1,
     "notes": "Rifle robusto de grosso calibre; rajadas automáticas."
   },
@@ -403,7 +403,7 @@
     "shots": "5+1(3)",
     "minST": 10,
     "bulk": -6,
-    "cost": 4400,
+    "cost": 2200,
     "weightKg": 4.5,
     "notes": "Inclui luneta básica (+2 Precisão ao mirar); letal a longa distância."
   },
@@ -420,9 +420,8 @@
     "shots": "1(4)",
     "minST": 9,
     "bulk": -4,
-    "cost": 1250,
+    "cost": 625,
     "weightKg": 2.2,
     "notes": "Disparo silencioso; usa perícia Arco/Besta."
   }
 ]
-

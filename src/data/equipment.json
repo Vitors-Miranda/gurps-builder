@@ -5,7 +5,7 @@
     "category": "Proteção",
     "dr": "12/5*",
     "location": "Tronco",
-    "cost": 1500,
+    "cost": 750,
     "weightKg": 1.8,
     "description": "RD 12 contra ataques perfurantes/cortantes; RD 5 contra contusão. Pode ser usado sob jaqueta."
   },
@@ -15,7 +15,7 @@
     "category": "Proteção",
     "dr": "25/12*",
     "location": "Tronco",
-    "cost": 2600,
+    "cost": 1300,
     "weightKg": 4.8,
     "description": "Proteção frontal e traseira contra munição de fuzil; visível e pesado."
   },
@@ -25,7 +25,7 @@
     "category": "Proteção",
     "dr": "12",
     "location": "Crânio",
-    "cost": 950,
+    "cost": 475,
     "weightKg": 1.4,
     "description": "Protege o topo e laterais do crânio contra estilhaços e disparos leves."
   },
@@ -35,7 +35,7 @@
     "category": "Proteção",
     "dr": "2",
     "location": "Mãos",
-    "cost": 140,
+    "cost": 70,
     "weightKg": 0.2,
     "description": "Protege contra cortes, abrasão e calor; +1 em Escalada e dano de soco (+0/+1 sem penalidade)."
   },
@@ -45,7 +45,7 @@
     "category": "Vestuário",
     "dr": "1",
     "location": "Tronco, Braços",
-    "cost": 380,
+    "cost": 190,
     "weightKg": 1.6,
     "description": "Roupa civil resistente a arranhões, quedas e clima frio moderado."
   },
@@ -55,7 +55,7 @@
     "category": "Vestuário",
     "dr": null,
     "location": "Corpo",
-    "cost": 320,
+    "cost": 160,
     "weightKg": 1.2,
     "description": "Tecido Ripstop resistente com múltiplos bolsos de acesso rápido."
   },
@@ -65,7 +65,7 @@
     "category": "Vestuário",
     "dr": "2",
     "location": "Pés",
-    "cost": 420,
+    "cost": 210,
     "weightKg": 1.3,
     "description": "Solado antiderrapante, proteção no tornozelo e resistência à água."
   },
@@ -75,7 +75,7 @@
     "category": "Vestuário",
     "dr": null,
     "location": "Corpo",
-    "cost": 650,
+    "cost": 325,
     "weightKg": 1.1,
     "description": "Indispensável para infiltração corporativa, eventos formais e evitar suspeitas."
   },
@@ -85,7 +85,7 @@
     "category": "Recipientes",
     "dr": null,
     "location": "Costas",
-    "cost": 350,
+    "cost": 175,
     "weightKg": 1.3,
     "description": "Comporta até 20 kg de equipamento com sistema MOLLE e compartimento oculto."
   },
@@ -95,7 +95,7 @@
     "category": "Recipientes",
     "dr": null,
     "location": "Cintura",
-    "cost": 180,
+    "cost": 90,
     "weightKg": 0.25,
     "description": "Permite sacar pistola discretamente (-2 para detectar arma oculta)."
   },
@@ -105,7 +105,7 @@
     "category": "Recipientes",
     "dr": null,
     "location": "Cintura",
-    "cost": 210,
+    "cost": 105,
     "weightKg": 0.5,
     "description": "Suporta coldre ostensivo, algemas, lanterna, rádio e carregadores extras."
   },
@@ -115,7 +115,7 @@
     "category": "Recipientes",
     "dr": null,
     "location": "Ombro",
-    "cost": 220,
+    "cost": 110,
     "weightKg": 0.9,
     "description": "Compartimento acolchoado para notebook (até 10 kg) sem chamar atenção tática."
   },
@@ -125,7 +125,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 1200,
+    "cost": 600,
     "weightKg": 0.2,
     "description": "Acesso à internet móvel, GPS offline, câmera 4K, gravador e lanterna."
   },
@@ -135,7 +135,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 2200,
+    "cost": 1100,
     "weightKg": 1.6,
     "description": "Equipamento necessário para Programação, invasão de redes e análise forense."
   },
@@ -145,7 +145,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 380,
+    "cost": 190,
     "weightKg": 0.5,
     "description": "Alcance urbano de 3 km (10 km aberto); bateria de 18h."
   },
@@ -155,7 +155,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 160,
+    "cost": 80,
     "weightKg": 0.2,
     "description": "Modo estroboscópico para ofuscar oponentes; ilumina até 150m; à prova d'água."
   },
@@ -165,7 +165,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": "Cabeça",
-    "cost": 2400,
+    "cost": 1200,
     "weightKg": 0.45,
     "description": "Concede Visão Noturna +7; reduz campo de visão periférica (-1 Percepção lateral)."
   },
@@ -175,7 +175,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 150,
+    "cost": 75,
     "weightKg": 0.4,
     "description": "Recarrega smartphones, rádios e lanternas USB até 4 vezes em campo."
   },
@@ -185,7 +185,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 290,
+    "cost": 145,
     "weightKg": 0.4,
     "description": "Conjunto completo de tensionadores e gazuas para fechaduras mecânicas."
   },
@@ -195,7 +195,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 240,
+    "cost": 120,
     "weightKg": 0.3,
     "description": "Alicate, chaves Phillips/Fenda, lâmina e serra compacta para reparos rápidos."
   },
@@ -205,7 +205,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 110,
+    "cost": 55,
     "weightKg": 0.35,
     "description": "Imobilização de suspeitos (ST 18 para quebrar, Arrombamento -2 para abrir)."
   },
@@ -215,7 +215,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 460,
+    "cost": 230,
     "weightKg": 0.7,
     "description": "Concede Visão Telescópica +3 para reconhecimento e vigilância."
   },
@@ -225,7 +225,7 @@
     "category": "Médico",
     "dr": null,
     "location": null,
-    "cost": 160,
+    "cost": 80,
     "weightKg": 0.8,
     "description": "Ataduras, antisséptico, analgésicos e esparadrapo; permite usar Primeiros Socorros sem penalidade."
   },
@@ -235,7 +235,7 @@
     "category": "Médico",
     "dr": null,
     "location": null,
-    "cost": 480,
+    "cost": 240,
     "weightKg": 1.1,
     "description": "+1 em testes de Primeiros Socorros para estancar hemorragias graves e ferimentos por bala."
   },
@@ -245,7 +245,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 280,
+    "cost": 140,
     "weightKg": 1.8,
     "description": "Corda dinâmica de 10mm suportando até 2.000 kg; inclui 2 mosquetões."
   },
@@ -255,7 +255,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 230,
+    "cost": 115,
     "weightKg": 0.7,
     "description": "Essencial para acampamento, purificação de água e orientação sem sinal GPS."
   },
@@ -265,7 +265,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 95,
+    "cost": 47.5,
     "weightKg": 1.2,
     "description": "Mantém hidratação por 1 dia em marcha moderada."
   },
@@ -275,7 +275,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 150,
+    "cost": 75,
     "weightKg": 1.5,
     "description": "Refeições prontas de alta caloria e longa validade."
   },
@@ -285,7 +285,7 @@
     "category": "Munição",
     "dr": null,
     "location": null,
-    "cost": 250,
+    "cost": 125,
     "weightKg": 0.6,
     "description": "50 cartuchos jaquetados padrão para pistolas ou revólveres."
   },
@@ -295,7 +295,7 @@
     "category": "Munição",
     "dr": null,
     "location": null,
-    "cost": 340,
+    "cost": 170,
     "weightKg": 0.85,
     "description": "50 cartuchos de grosso calibre para armas curtas."
   },
@@ -305,7 +305,7 @@
     "category": "Munição",
     "dr": null,
     "location": null,
-    "cost": 280,
+    "cost": 140,
     "weightKg": 1.1,
     "description": "25 cartuchos mistos de chumbo grosso 00 e balotes."
   },
@@ -315,7 +315,7 @@
     "category": "Munição",
     "dr": null,
     "location": null,
-    "cost": 420,
+    "cost": 210,
     "weightKg": 0.95,
     "description": "40 cartuchos de alta energia para carabinas e rifles."
   },
@@ -325,7 +325,7 @@
     "category": "Proteção",
     "dr": "2",
     "location": "Rosto",
-    "cost": 520,
+    "cost": 260,
     "weightKg": 0.65,
     "description": "Protege vias aéreas contra esporos de anomalias biológicas, fumaça e poeira lunar."
   },
@@ -335,7 +335,7 @@
     "category": "Proteção",
     "dr": "3",
     "location": "Juntas",
-    "cost": 190,
+    "cost": 95,
     "weightKg": 0.55,
     "description": "Absorve impactos em quedas, corrida em escombros e posições de tiro apoiadas."
   },
@@ -345,7 +345,7 @@
     "category": "Proteção",
     "dr": "4",
     "location": "Olhos",
-    "cost": 260,
+    "cost": 130,
     "weightKg": 0.15,
     "description": "Protege os olhos contra estilhaços, poeira e reflexos intensos sem reduzir visão."
   },
@@ -355,7 +355,7 @@
     "category": "Proteção",
     "dr": "2",
     "location": "Corpo",
-    "cost": 1350,
+    "cost": 675,
     "weightKg": 2.2,
     "description": "Revestimento selado que atenua contaminação de anomalias e poeira de Cristais Pálidos."
   },
@@ -365,7 +365,7 @@
     "category": "Vestuário",
     "dr": null,
     "location": "Corpo",
-    "cost": 210,
+    "cost": 105,
     "weightKg": 0.6,
     "description": "Protege da chuva e pode ser estendido como cobertura opaca improvisada contra luz lunar."
   },
@@ -375,7 +375,7 @@
     "category": "Vestuário",
     "dr": "1",
     "location": "Tronco, Braços",
-    "cost": 340,
+    "cost": 170,
     "weightKg": 1.1,
     "description": "Isolamento térmico leve para madrugadas frias e vigílias em zonas rurais."
   },
@@ -385,7 +385,7 @@
     "category": "Vestuário",
     "dr": null,
     "location": "Cabeça, Pescoço",
-    "cost": 75,
+    "cost": 37.5,
     "weightKg": 0.1,
     "description": "Oculta a identidade em territórios hostis e protege contra vento e poeira."
   },
@@ -395,7 +395,7 @@
     "category": "Vestuário",
     "dr": null,
     "location": "Corpo",
-    "cost": 120,
+    "cost": 60,
     "weightKg": 0.9,
     "description": "Roupas reforçadas comuns que evitam chamar atenção de saqueadores e patrulhas."
   },
@@ -405,7 +405,7 @@
     "category": "Recipientes",
     "dr": null,
     "location": "Coxa",
-    "cost": 165,
+    "cost": 82.5,
     "weightKg": 0.35,
     "description": "Acesso rápido para bandagens, dosímetro, mapas ou munição sobressalente."
   },
@@ -415,7 +415,7 @@
     "category": "Recipientes",
     "dr": "5",
     "location": null,
-    "cost": 490,
+    "cost": 245,
     "weightKg": 1.4,
     "description": "Caixa blindada selada para transportar Cristais Pálidos e artefatos sem vazar radiação."
   },
@@ -425,7 +425,7 @@
     "category": "Recipientes",
     "dr": null,
     "location": "Costas",
-    "cost": 580,
+    "cost": 290,
     "weightKg": 2.1,
     "description": "Armação interna ergonômica comportando até 35 kg de suprimentos e sucata valiosa."
   },
@@ -435,7 +435,7 @@
     "category": "Recipientes",
     "dr": null,
     "location": null,
-    "cost": 130,
+    "cost": 65,
     "weightKg": 0.3,
     "description": "Mantém eletrônicos, mapas dos Bibliotecários e medicamentos secos em travessias."
   },
@@ -445,7 +445,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 780,
+    "cost": 390,
     "weightKg": 0.35,
     "description": "Emite alerta sonoro ou vibratório ao se aproximar de anomalias e zonas de alta radiação."
   },
@@ -455,7 +455,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": "Cabeça",
-    "cost": 140,
+    "cost": 70,
     "weightKg": 0.12,
     "description": "Mantém as mãos livres em ruínas escuras; filtro vermelho preserva visão noturna."
   },
@@ -465,7 +465,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 420,
+    "cost": 210,
     "weightKg": 0.65,
     "description": "Recarrega power banks, rádios e dosímetros durante o dia sem depender de geradores."
   },
@@ -475,7 +475,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 1850,
+    "cost": 925,
     "weightKg": 0.85,
     "description": "Autonomia de 20 min (alcance 1,5 km) para inspecionar quarteirões antes de avançar."
   },
@@ -485,7 +485,7 @@
     "category": "Eletrônicos",
     "dr": null,
     "location": null,
-    "cost": 310,
+    "cost": 155,
     "weightKg": 0.35,
     "description": "Capta boletins climáticos, fases lunares e transmissões de emergência da Nova Ordem."
   },
@@ -495,7 +495,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 390,
+    "cost": 195,
     "weightKg": 1.9,
     "description": "Chaves combinadas, catraca, fita isolante e fusíveis para manutenção veicular e mecânica."
   },
@@ -505,7 +505,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 55,
+    "cost": 27.5,
     "weightKg": 0.35,
     "description": "Vedação emergencial de abrigos, conserto de trajes e contenção rápida."
   },
@@ -515,7 +515,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 125,
+    "cost": 62.5,
     "weightKg": 0.25,
     "description": "Corta galhos, travas de madeira e plásticos grossos com mínimo ruído."
   },
@@ -525,7 +525,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 95,
+    "cost": 47.5,
     "weightKg": 0.2,
     "description": "Permite checar esquinas, portas e frestas em ruínas sem expor a cabeça a emboscadas."
   },
@@ -535,7 +535,7 @@
     "category": "Ferramentas",
     "dr": null,
     "location": null,
-    "cost": 80,
+    "cost": 40,
     "weightKg": 0.1,
     "description": "Chama direcionada para solda leve, cauterização ou acendimento rápido em clima úmido."
   },
@@ -545,7 +545,7 @@
     "category": "Médico",
     "dr": null,
     "location": null,
-    "cost": 320,
+    "cost": 160,
     "weightKg": 0.08,
     "description": "Reduz efeitos cumulativos de radiação lunar leve após exposição acidental."
   },
@@ -555,7 +555,7 @@
     "category": "Médico",
     "dr": null,
     "location": null,
-    "cost": 190,
+    "cost": 95,
     "weightKg": 0.25,
     "description": "Contém sangramento arterial grave rapidamente durante combate ou fuga."
   },
@@ -565,7 +565,7 @@
     "category": "Médico",
     "dr": null,
     "location": null,
-    "cost": 270,
+    "cost": 135,
     "weightKg": 0.3,
     "description": "Instrumentos esterilizados para fechar cortes profundos e remover estilhaços."
   },
@@ -575,7 +575,7 @@
     "category": "Médico",
     "dr": null,
     "location": null,
-    "cost": 240,
+    "cost": 120,
     "weightKg": 0.1,
     "description": "Recupera temporariamente estado de alerta e resistência à fadiga em emergências."
   },
@@ -585,7 +585,7 @@
     "category": "Médico",
     "dr": null,
     "location": null,
-    "cost": 360,
+    "cost": 180,
     "weightKg": 0.12,
     "description": "Item valioso de escambo; trata infecções graves em campo longe de Portos."
   },
@@ -595,7 +595,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 220,
+    "cost": 110,
     "weightKg": 0.2,
     "description": "Filtra até 1.000L de água turva removendo bactérias e sedimentos sem ferver."
   },
@@ -605,7 +605,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 290,
+    "cost": 145,
     "weightKg": 1.4,
     "description": "Tecido espesso bloqueador de luz para montar abrigo emergencial antes da Lua cheia."
   },
@@ -615,7 +615,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 380,
+    "cost": 190,
     "weightKg": 1.3,
     "description": "Permite descanso seguro em temperaturas baixas dentro de ruínas ou acampamentos."
   },
@@ -625,7 +625,7 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 70,
+    "cost": 35,
     "weightKg": 0.25,
     "description": "Iluminação fria de 8h sem bateria; útil para marcar rotas seguras em prédios."
   },
@@ -635,9 +635,8 @@
     "category": "Sobrevivência",
     "dr": null,
     "location": null,
-    "cost": 210,
+    "cost": 105,
     "weightKg": 0.5,
     "description": "Cria cortina de fumaça densa para cobertura de fuga ou sinalização de extração."
   }
 ]
-
