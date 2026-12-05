@@ -398,6 +398,136 @@
     "costPerLevel": 0,
     "maxLevels": 1,
     "description": "Deve favores acumulados a uma caravana de Mercantes, que cobra escoltas ou entregas arriscadas."
+  },
+  {
+    "id": "dis_obsessao_curto_prazo",
+    "name": "Obsessão (Objetivo Específico - Curto Prazo)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Dedica todo o tempo livre e recursos a uma meta imediata (como erguer uma torre de rádio ou localizar alguém); teste de autocontrole (12-) para desviar do objetivo."
+  },
+  {
+    "id": "dis_voto_menor",
+    "name": "Voto (Menor - Vingança ou Promessa)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Compromisso pessoal inegociável (como eliminar uma gangue específica ou proteger uma relíquia) que restringe escolhas e exige ação direta diante de pistas."
+  },
+  {
+    "id": "dis_dependente_protegido",
+    "name": "Dependente (Sobrevivente / Civil - 9-)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Uma criança, ferido ou aliado vulnerável depende da sua proteção; exige escolta, suprimentos extras e resgate imediato caso seja capturado ou cercado."
+  },
+  {
+    "id": "dis_flashbacks_leves",
+    "name": "Flashbacks (Leves)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Gatilhos como sirenes, explosões ou ruínas específicas provocam alucinações traumáticas por 1d segundos (-2 em todos os testes) em situações de estresse."
+  },
+  {
+    "id": "dis_amnesia_parcial",
+    "name": "Amnésia (Parcial)",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Lacunas severas de memória sobre eventos recentes, códigos de acesso ou o que ocorreu durante um contato com anomalias lunares."
+  },
+  {
+    "id": "dis_ganancia",
+    "name": "Ganância (Sucata e Suprimentos)",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Teste de autocontrole (12-) para resistir à chance de saquear depósitos perigosos, componentes raros ou cargas abandonadas mesmo sob ameaça."
+  },
+  {
+    "id": "dis_solitario",
+    "name": "Solitário",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Prefere agir sozinho e sente desconforto em grupos grandes ou comunidades fechadas; exige autocontrole (12-) para aceitar ordens de estranhos."
+  },
+  {
+    "id": "dis_sem_senso_humor",
+    "name": "Sem Senso de Humor",
+    "category": "Comportamental",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Encara tudo com seriedade extrema e interpreta ironias literalmente; sofre -2 em Reação com pessoas descontraídas."
+  },
+  {
+    "id": "dis_ma_reputacao_saqueador",
+    "name": "Má Reputação (Suspeito / Forasteiro -2)",
+    "category": "Social",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Conhecido nos assentamentos como alguém perigoso, desertor ou portador de má sorte; sofre -2 em Reação de guardas e líderes locais."
+  },
+  {
+    "id": "dis_dor_cronica_leve",
+    "name": "Dor Crônica (Leve - 2 horas)",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Ferimento antigo mal curado causa crises de dor (-2 em DX, IQ e autocontrole) por 2 horas sempre que falha em HT após esforço intenso."
+  },
+  {
+    "id": "dis_daltonismo",
+    "name": "Daltonismo",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -10,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Incapaz de distinguir cores; sofre -1 em perícias que dependem de código de cores (como fiação eletrônica complexa, química ou camuflagem)."
+  },
+  {
+    "id": "dis_sono_pesado",
+    "name": "Sono Pesado",
+    "category": "Física",
+    "costType": "fixed",
+    "baseCost": -5,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Dificuldade extrema para despertar durante vigílias ou emboscadas noturnas; sofre -4 em testes de Percepção para acordar com barulhos."
+  },
+  {
+    "id": "dis_azar",
+    "name": "Azar",
+    "category": "Mental",
+    "costType": "fixed",
+    "baseCost": -15,
+    "costPerLevel": 0,
+    "maxLevels": 1,
+    "description": "Uma vez por sessão de jogo, o Mestre pode forçar o jogador a rolar novamente um teste bem-sucedido e ficar com o pior resultado."
   }
 ]
 
