@@ -75,8 +75,50 @@
     border-radius: 0 !important;
     box-shadow: none !important;
     min-height: auto !important;
-    padding: 12mm !important;
+    padding: 0 12mm !important;
     margin: 0 !important;
+  }
+
+  .print-pagination-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+  }
+
+  .print-pagination-thead {
+    display: table-header-group !important;
+  }
+
+  .print-pagination-tfoot {
+    display: table-footer-group !important;
+  }
+
+  .print-pagination-tbody {
+    display: table-row-group !important;
+  }
+
+  .print-pagination-tbody > tr {
+    display: table-row !important;
+  }
+
+  .print-pagination-tbody > tr > td {
+    display: table-cell !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .print-pagination-tbody > tr:not(:last-child) > td {
+    padding-bottom: 1.5rem !important;
+  }
+
+  .print-pagination-spacer {
+    height: 12mm !important;
+    min-height: 12mm !important;
+    padding: 0 !important;
+    border: none !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
   }
 
   .print-break-inside-avoid {

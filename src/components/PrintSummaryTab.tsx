@@ -99,71 +99,89 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
       </div>
 
       {/* Printable Character Sheet */}
-      <article className="print-sheet rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-6 print:rounded-none print:border-0 print:bg-white print:p-[12mm] print:shadow-none">
-        {/* Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-800 pb-4 print:border-zinc-300">
-          <div className="flex min-w-0 items-center gap-4">
-            {avatarSrc && !avatarLoadFailed && (
-              <PortraitAvatar
-                avatarUrl={avatarSrc}
-                alt={sheet.identity.characterName.trim() || 'Retrato do personagem'}
-                condition={condition}
-                size="print"
-                onImageError={() => setAvatarLoadFailed(true)}
-              />
-            )}
+      <article className="print-sheet rounded-xl border border-zinc-800 bg-zinc-900 p-6 print:rounded-none print:border-0 print:bg-white print:px-[12mm] print:py-0 print:shadow-none">
+        <table className="print-pagination-table block w-full border-collapse">
+          <thead className="print-pagination-thead hidden" aria-hidden="true">
+            <tr>
+              <td className="print-pagination-spacer">&nbsp;</td>
+            </tr>
+          </thead>
+          <tfoot className="print-pagination-tfoot hidden" aria-hidden="true">
+            <tr>
+              <td className="print-pagination-spacer">&nbsp;</td>
+            </tr>
+          </tfoot>
+          <tbody className="print-pagination-tbody block space-y-6">
+            {/* Header */}
+            <tr className="block">
+              <td className="block">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-800 pb-4 print:border-zinc-300">
+                  <div className="flex min-w-0 items-center gap-4">
+                    {avatarSrc && !avatarLoadFailed && (
+                      <PortraitAvatar
+                        avatarUrl={avatarSrc}
+                        alt={sheet.identity.characterName.trim() || 'Retrato do personagem'}
+                        condition={condition}
+                        size="print"
+                        onImageError={() => setAvatarLoadFailed(true)}
+                      />
+                    )}
 
-            <div className="min-w-0">
-              <div className="font-mono text-xs uppercase tracking-widest text-emerald-400 print:text-zinc-600">
-                LURPS • Ficha de Personagem • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({condition.toUpperCase()})
-              </div>
-              <h1 className="mt-1 text-2xl font-bold text-zinc-100 print:text-black">
-                {sheet.identity.characterName.trim() || 'Personagem Sem Nome'}
-              </h1>
-              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400 print:text-zinc-700">
-                <span>
-                  <strong>Jogador:</strong> {sheet.identity.playerName || '—'}
-                </span>
-                <span>
-                  <strong>Sexo:</strong> {sheet.identity.gender || '—'}
-                </span>
-                <span>
-                  <strong>Idade:</strong> {sheet.identity.age || '—'}
-                </span>
-                <span>
-                  <strong>Altura:</strong> {sheet.identity.heightCm ? `${sheet.identity.heightCm} cm` : '—'}
-                </span>
-                <span>
-                  <strong>Peso:</strong> {sheet.identity.weightKg ? `${sheet.identity.weightKg} kg` : '—'}
-                </span>
-              </div>
-            </div>
-          </div>
+                    <div className="min-w-0">
+                      <div className="font-mono text-xs uppercase tracking-widest text-emerald-400 print:text-zinc-600">
+                        LURPS • Ficha de Personagem • NT {CAMPAIGN_CONFIG.TECH_LEVEL} ({condition.toUpperCase()})
+                      </div>
+                      <h1 className="mt-1 text-2xl font-bold text-zinc-100 print:text-black">
+                        {sheet.identity.characterName.trim() || 'Personagem Sem Nome'}
+                      </h1>
+                      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400 print:text-zinc-700">
+                        <span>
+                          <strong>Jogador:</strong> {sheet.identity.playerName || '—'}
+                        </span>
+                        <span>
+                          <strong>Sexo:</strong> {sheet.identity.gender || '—'}
+                        </span>
+                        <span>
+                          <strong>Idade:</strong> {sheet.identity.age || '—'}
+                        </span>
+                        <span>
+                          <strong>Altura:</strong> {sheet.identity.heightCm ? `${sheet.identity.heightCm} cm` : '—'}
+                        </span>
+                        <span>
+                          <strong>Peso:</strong> {sheet.identity.weightKg ? `${sheet.identity.weightKg} kg` : '—'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
 
-          <div className="grid grid-cols-3 gap-2 text-right font-mono text-xs">
-            <div className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 print:border-zinc-300 print:bg-zinc-50">
-              <div className="text-[10px] text-zinc-500">PONTOS</div>
-              <div className="font-bold text-emerald-400 print:text-black">
-                {derived.totalPointsSpent} / {CAMPAIGN_CONFIG.MAX_POINTS}
-              </div>
-            </div>
-            <div className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 print:border-zinc-300 print:bg-zinc-50">
-              <div className="text-[10px] text-zinc-500">DESVANTAGENS</div>
-              <div className="font-bold text-amber-400 print:text-black">
-                {derived.disadvantagesCost} / {CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS}
-              </div>
-            </div>
-            <div className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 print:border-zinc-300 print:bg-zinc-50">
-              <div className="text-[10px] text-zinc-500">SALDO</div>
-              <div className="font-bold text-cyan-400 print:text-black">
-                {formatCurrency(derived.remainingMoney)}
-              </div>
-            </div>
-          </div>
-        </div>
+                  <div className="grid grid-cols-3 gap-2 text-right font-mono text-xs">
+                    <div className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 print:border-zinc-300 print:bg-zinc-50">
+                      <div className="text-[10px] text-zinc-500">PONTOS</div>
+                      <div className="font-bold text-emerald-400 print:text-black">
+                        {derived.totalPointsSpent} / {CAMPAIGN_CONFIG.MAX_POINTS}
+                      </div>
+                    </div>
+                    <div className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 print:border-zinc-300 print:bg-zinc-50">
+                      <div className="text-[10px] text-zinc-500">DESVANTAGENS</div>
+                      <div className="font-bold text-amber-400 print:text-black">
+                        {derived.disadvantagesCost} / {CAMPAIGN_CONFIG.MAX_DISADVANTAGE_POINTS}
+                      </div>
+                    </div>
+                    <div className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 print:border-zinc-300 print:bg-zinc-50">
+                      <div className="text-[10px] text-zinc-500">SALDO</div>
+                      <div className="font-bold text-cyan-400 print:text-black">
+                        {formatCurrency(derived.remainingMoney)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
 
-        {/* Attributes & Combat */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 print:grid-cols-3 print-break-inside-avoid">
+            {/* Attributes & Combat */}
+            <tr className="block">
+              <td className="block">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3 print:grid-cols-3 print-break-inside-avoid">
           {/* Primary */}
           <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white">
             <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-cyan-400 print:text-black">
@@ -260,10 +278,14 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
               </div>
             </div>
           </div>
-        </div>
+                </div>
+              </td>
+            </tr>
 
-        {/* Advantages & Disadvantages */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 print:grid-cols-2 print-break-inside-avoid">
+            {/* Advantages & Disadvantages */}
+            <tr className="block">
+              <td className="block">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 print:grid-cols-2 print-break-inside-avoid">
           <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white">
             <div className="mb-2 flex justify-between border-b border-zinc-800 pb-1.5 print:border-zinc-300">
               <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 print:text-black">
@@ -327,9 +349,13 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
             )}
           </div>
         </div>
+              </td>
+            </tr>
 
-        {/* Skills */}
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white print-break-inside-avoid">
+            {/* Skills */}
+            <tr className="block">
+              <td className="block">
+                <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white print-break-inside-avoid">
           <div className="mb-2 flex justify-between border-b border-zinc-800 pb-1.5 print:border-zinc-300">
             <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 print:text-black">
               Perícias
@@ -362,9 +388,13 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
             <p className="text-xs text-zinc-500">Nenhuma perícia adquirida.</p>
           )}
         </div>
+              </td>
+            </tr>
 
-        {/* Primary Weapons & Inventory */}
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white print-break-inside-avoid">
+            {/* Primary Weapons & Inventory */}
+            <tr className="block">
+              <td className="block">
+                <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white print-break-inside-avoid">
           <div className="mb-2 flex justify-between border-b border-zinc-800 pb-1.5 print:border-zinc-300">
             <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 print:text-black">
               Arsenal & Equipamento
@@ -440,28 +470,36 @@ export const PrintSummaryTab: React.FC<PrintSummaryTabProps> = ({
             <p className="text-xs text-zinc-500">Nenhum item no inventário.</p>
           )}
         </div>
+              </td>
+            </tr>
 
-        {/* Appearance & Lore */}
-        {(sheet.identity.appearance.trim() || sheet.identity.lore.trim()) && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 print:grid-cols-2 print-break-inside-avoid">
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white">
-              <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 print:text-black">
-                Aparência Física
-              </h3>
-              <p className="whitespace-pre-wrap text-xs leading-relaxed text-zinc-300 print:text-zinc-800">
-                {sheet.identity.appearance || '—'}
-              </p>
-            </div>
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white">
-              <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 print:text-black">
-                História / Lore
-              </h3>
-              <p className="whitespace-pre-wrap text-xs leading-relaxed text-zinc-300 print:text-zinc-800">
-                {sheet.identity.lore || '—'}
-              </p>
-            </div>
-          </div>
-        )}
+            {/* Appearance & Lore */}
+            {(sheet.identity.appearance.trim() || sheet.identity.lore.trim()) && (
+              <tr className="block">
+                <td className="block">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 print:grid-cols-2 print-break-inside-avoid">
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white">
+                      <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 print:text-black">
+                        Aparência Física
+                      </h3>
+                      <p className="whitespace-pre-wrap text-xs leading-relaxed text-zinc-300 print:text-zinc-800">
+                        {sheet.identity.appearance || '—'}
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 print:border-zinc-300 print:bg-white">
+                      <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 print:text-black">
+                        História / Lore
+                      </h3>
+                      <p className="whitespace-pre-wrap text-xs leading-relaxed text-zinc-300 print:text-zinc-800">
+                        {sheet.identity.lore || '—'}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
       </article>
     </div>
   );
